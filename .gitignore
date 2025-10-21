@@ -1,0 +1,6 @@
+yanshou/bin_files/
+yanshou/reports/
+*.cpp
+*.wasm
+*.extend.wat
+__pycache__/

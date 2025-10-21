@@ -1294,20 +1294,15 @@ class DataTypesValidator:
         """解析WAT文件中的密码学操作，返回找到的函数调用列表"""
         found_crypto_functions = []
         
-        # 查找对应的wat文件和extend.wat文件
+        # 查找对应的wat文件和extend.wat文件 - 修复路径查找逻辑
         test_dir_name = os.path.basename(os.path.dirname(gclts_file))
         base_name = os.path.basename(gclts_file).replace(".gclts", "")
         
         wat_files_to_check = []
         
-        # 1. 先查找wat_files目录中的.wat文件
-        wat_files_dir = os.path.join(
-            os.path.dirname(os.path.abspath(__file__)),
-            "wat_files",
-            test_dir_name
-        )
-        
-        wat_file_path = os.path.join(wat_files_dir, f"{base_name}.wat")
+        # 1. 直接在GCLTS文件所在目录查找对应的WAT文件
+        gclts_dir = os.path.dirname(gclts_file)
+        wat_file_path = os.path.join(gclts_dir, f"{base_name}.wat")
         if os.path.exists(wat_file_path):
             wat_files_to_check.append(("WAT", wat_file_path))
         
@@ -1836,21 +1831,23 @@ class DataTypesValidator:
             gclts_basename = os.path.splitext(os.path.basename(gclts_file))[0]
             test_dir_name = os.path.basename(os.path.dirname(gclts_file))
             
-            # 查找预编译的WAT文件
-            wat_files_dir = os.path.join(os.path.dirname(__file__), "wat_files", test_dir_name)
+            # 查找预编译的WAT文件 - 修复路径查找逻辑
+            # WAT文件实际在data/chain_simulator/ewasm/目录下
+            gclts_dir = os.path.dirname(gclts_file)
             wat_file = None
             
-            if os.path.exists(wat_files_dir):
-                expected_wat_filename = f"{gclts_basename}.wat"
-                expected_wat_path = os.path.join(wat_files_dir, expected_wat_filename)
-                
-                if os.path.exists(expected_wat_path):
-                    wat_file = expected_wat_path
-                else:
-                    # 如果对应的文件不存在，查找任何.wat文件
-                    for file in os.listdir(wat_files_dir):
+            # 直接在GCLTS文件所在目录查找对应的WAT文件
+            expected_wat_filename = f"{gclts_basename}.wat"
+            expected_wat_path = os.path.join(gclts_dir, expected_wat_filename)
+            
+            if os.path.exists(expected_wat_path):
+                wat_file = expected_wat_path
+            else:
+                # 如果对应的文件不存在，查找任何.wat文件
+                if os.path.exists(gclts_dir):
+                    for file in os.listdir(gclts_dir):
                         if file.endswith('.wat'):
-                            wat_file = os.path.join(wat_files_dir, file)
+                            wat_file = os.path.join(gclts_dir, file)
                             break
             
             if not wat_file or not os.path.exists(wat_file):
