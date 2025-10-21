@@ -1,0 +1,60 @@
+contract Token {
+    function constBigint() export
+    {
+        bigint amount0 = 100000;
+    }
+    function assignBigint(bigint amount0) export
+    {
+        bigint amount1 = amount0;
+    }
+    // 逻辑运算
+    function eqBigint(bigint amount0, bigint amount1) export
+    {
+         __debug.print(amount0,"=", amount1, ": ", amount0 == amount1);
+    }
+    function neqBigint(bigint amount0, bigint amount1) export
+    {
+        __debug.print(amount0,"!=", amount1, ": ", amount0 != amount1);
+    }
+    function ltBigint(bigint amount0, bigint amount1) export
+    {
+        __debug.print(amount0,"<", amount1, ": ", amount0 < amount1);
+    }
+    function gtBigint(bigint amount0, bigint amount1) export
+    {
+        __debug.print(amount0,">", amount1, ": ", amount0 > amount1);
+    }
+    function leBigint(bigint amount0, bigint amount1) export
+    {
+        __debug.print(amount0,"<=", amount1, ": ", amount0 <= amount1);
+    }
+    function geBigint(bigint amount0, bigint amount1) export
+    {
+        __debug.print(amount0,">=", amount1, ": ", amount0 >= amount1);
+    }
+    // 算数运算
+    function addBigint(bigint amount0, bigint amount1) export
+    {
+        __debug.print(amount0,"+", amount1, ": ", amount0 + amount1);
+    }
+    function subBigint(bigint amount0, bigint amount1) export
+    {
+        __debug.print(amount0,"-", amount1, ": ", amount0 - amount1);
+    }
+    function multiBigint(bigint amount0, bigint amount1) export
+    {
+        __debug.print(amount0,"*", amount1, ": ", amount0 * amount1);
+    }
+    function divBigint(bigint amount0, bigint amount1) export
+    {
+        __debug.print(amount0,"/", amount1, ": ", amount0 / amount1);
+    }
+    function remBigint(bigint amount0, bigint amount1) export
+    {
+        __debug.print(amount0,"%", amount1, ": ", amount0 % amount1);
+    }
+    function negBigint(bigint amount0) export
+    {
+        __debug.print("0-", amount0, ": ", -amount0);
+    }
+}

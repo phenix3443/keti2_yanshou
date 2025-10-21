@@ -1,0 +1,36 @@
+random.reseed
+allocate.address
+chain.gaslimit 256
+
+chain.deploy @1 hospital_prescription_verify.gcl
+
+log.highlight "Hospital prescription verify test"
+
+log.highlight "Hospital prescription verify test: Success Event"
+BpmnContract.execute @all {
+    pk_sm2_input: "LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUZzd0ZRWUpLb0VjejFVQmdpMEJCZ2dxZ1J6UFZRR0NMUU5DQUFUS2M1c2VaZWorN1pYYVArM2xWRnFzUUxFSgozTXRhMlVZMWpyY3RQODlSQkZHcFVtT0NtczFNSDBaOXJidWorSXV6OTNTQkg3b0pGUmZaVEFZMUp3MUMKLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg==",
+    doctorInfo_input: {
+        name: "李四",
+        age: 45,
+        gender: "男",
+        department: "心血管内科"
+    },
+    sk_sm2_input: "LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JR0pBZ0VBTUJVR0NTcUJITTlWQVlJdEFRWUlLb0VjejFVQmdpMEViVEJyQWdFQkJDQWwzY1A3R2c4S0Q1M3EKSFNhU3dvS0tWd0NiRTVxRHlKNDF3dW9CSDZDbXA2RkVBMElBQk1wem14NWw2UDd0bGRvLzdlVlVXcXhBc1FuYwp5MXJaUmpXT3R5MC96MUVFVWFsU1k0S2F6VXdmUm4ydHU2UDRpN1AzZElFZnVna1ZGOWxNQmpVbkRVST0KLS0tLS1FTkQgUFJJVkFURSBLRVktLS0tLQo=",
+    prescription_input: "Metoprolol 50 mg twice daily"
+}
+chain.run
+chain.info
+
+log "Executing"
+
+stopwatch.restart
+chain.run
+stopwatch.report
+
+chain.info
+
+viz.addr @random
+viz.addr @3 BpmnContract
+viz.addr @all
+
+viz.profiling

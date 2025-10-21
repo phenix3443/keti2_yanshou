@@ -1,0 +1,98 @@
+contract Token {
+    // function constInt256() export
+    // {
+    //     int258 amount0 = 100000;
+    // }
+    // function assignInt128(int256 amount0) export
+    // {
+    //     int256 amount1 = amount0;
+    // }
+    // 逻辑运算
+    function eqInt256(int256 amount0, int256 amount1) export
+    {
+        __debug.print(amount0, "=", amount1, ": ", amount0 == amount1);
+    }
+    function neqInt256(int256 amount0, int256 amount1) export
+    {
+        __debug.print(amount0, "!=", amount1, ": ", amount0 != amount1);
+    }
+    function ltInt256(int256 amount0, int256 amount1) export
+    {
+        __debug.print(amount0, "<", amount1, ": ", amount0 < amount1);
+    }
+    function gtInt256(int256 amount0, int256 amount1) export
+    {
+        __debug.print(amount0, ">", amount1, ": ", amount0 > amount1);
+    }
+    function leInt256(int256 amount0, int256 amount1) export
+    {
+        __debug.print(amount0, "<=", amount1, ": ", amount0 <= amount1);
+    }
+    function geInt256(int256 amount0, int256 amount1) export
+    {
+        __debug.print(amount0, ">=", amount1, ": ", amount0 >= amount1);
+    }
+    // 算数运算
+    function addInt256(int256 amount0, int256 amount1) export
+    {
+        __debug.print(amount0, "+", amount1, ": ", amount0 + amount1);
+    }
+    function subInt256(int256 amount0, int256 amount1) export
+    {
+        __debug.print(amount0, "-", amount1, ": ", amount0 - amount1);
+    }
+    function multiInt256(int256 amount0, int256 amount1) export
+    {
+        __debug.print(amount0, "*", amount1, ": ", amount0 * amount1);
+    }
+    function divInt256(int256 amount0, int256 amount1) export
+    {
+        __debug.print(amount0, "/", amount1, ": ", amount0 / amount1);
+    }
+    function remInt256(int256 amount0, int256 amount1) export
+    {
+        __debug.print(amount0, "%", amount1, ": ", amount0 % amount1);
+    }
+
+    // 组合运算
+    // function addInplaceInt256(int256 amount0, int256 amount1) export
+    // {
+    //     amount0 += amount1;
+    //     return amount0;
+    // }
+    // function subInplaceInt256(int256 amount0, int256 amount1) export
+    // {
+    //     amount0 -= amount1;
+    //     return amount0;
+    // }
+    // function multiInplaceInt256(int256 amount0, int256 amount1) export
+    // {
+    //     amount0 *= amount1;
+    //     return amount0;
+    // }
+    // function divInplaceInt256(int256 amount0, int256 amount1) export
+    // {
+    //     amount0 /= amount1;
+    //     return amount0;
+    // }
+    // function remInplaceInt256(int256 amount0, int256 amount1) export
+    // {
+    //     amount0 %= amount1;
+    //     return amount0;
+    // }
+    // 课题二没有实现
+    // function negInt256(int256 amount0) export
+    // {
+    //     return -amount0;
+    // }
+    // function addAddInt256(int256 amount0) export
+    // {
+    //     amount0++;
+    //     return amount0;
+    // }
+    // function divDivInt256(int256 amount0) export
+    // {
+    //     amount0--;
+    //     return amount0;
+    // }
+}

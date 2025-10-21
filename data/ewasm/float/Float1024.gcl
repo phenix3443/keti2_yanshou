@@ -1,0 +1,77 @@
+contract Token {
+    // 逻辑运算
+    function eqFloat1024(float1024 amount0, float1024 amount1) export
+    {
+        __debug.print(amount0, "=", amount1, ": ", amount0 == amount1);
+    }
+    function neqFloat1024(float1024 amount0, float1024 amount1) export
+    {
+        __debug.print(amount0, "!=", amount1, ": ", amount0 != amount1);
+    }
+    function ltFloat1024(float1024 amount0, float1024 amount1) export
+    {
+        __debug.print(amount0, "<", amount1, ": ", amount0 < amount1);
+    }
+    function gtFloat1024(float1024 amount0, float1024 amount1) export
+    {
+        __debug.print(amount0, ">", amount1, ": ", amount0 > amount1);
+    }
+    function leFloat1024(float1024 amount0, float1024 amount1) export
+    {
+        __debug.print(amount0, "<=", amount1, ": ", amount0 <= amount1);
+    }
+    function geFloat1024(float1024 amount0, float1024 amount1) export
+    {
+        __debug.print(amount0, ">=", amount1, ": ", amount0 >= amount1);
+    }
+    // 算数运算
+    function addFloat1024(float1024 amount0, float1024 amount1) export
+    {
+        __debug.print(amount0, "+", amount1, ": ", amount0 + amount1);
+    }
+    function subFloat1024(float1024 amount0, float1024 amount1) export
+    {
+        __debug.print(amount0, "-", amount1, ": ", amount0 - amount1);
+    }
+    function multiFloat1024(float1024 amount0, float1024 amount1) export
+    {
+        __debug.print(amount0, "*", amount1, ": ", amount0 * amount1);
+    }
+    function divFloat1024(float1024 amount0, float1024 amount1) export
+    {
+        __debug.print(amount0, "/", amount1, ": ", amount0 / amount1);
+    }
+    // // 组合运算
+    // function addInplaceFloat1024(float1024 amount0, float1024 amount1) export
+    // {
+    //     amount0 += amount1;
+    //     return amount0;
+    // }
+    // function subInplaceFloat1024(float1024 amount0, float1024 amount1) export
+    // {
+    //     amount0 -= amount1;
+    //     return amount0;
+    // }
+    // function multiInplaceFloat1024(float1024 amount0, float1024 amount1) export
+    // {
+    //     amount0 *= amount1;
+    //     return amount0;
+    // }
+    // function divInplaceFloat1024(float1024 amount0, float1024 amount1) export
+    // {
+    //     amount0 /= amount1;
+    //     return amount0;
+    // }
+    // function constFloat1024() export
+    // {
+    //     float1024 amount0 = 100000.0;
+    // }
+    // function assignFloat1024(float1024 amount0) export
+    // {
+    //     float1024 amount1 = amount0;
+    // }
+    // function negFloat1024(float1024 amount0) export
+    // {
+    //     return -amount0;
+    // }
+}

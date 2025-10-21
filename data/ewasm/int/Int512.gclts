@@ -1,0 +1,40 @@
+random.reseed
+allocate.address 10
+chain.gaslimit 512
+
+chain.deploy @1 Int512.gcl
+
+// Token.constInt512 {}
+// Token.assignInt512 { amount0: 111}
+
+Token.eqInt512   { amount0: 123456789012345678901234567890, amount1: 123456789012345678901234567890 }  // 相等
+Token.neqInt512  { amount0: -999999999999999999, amount1: 999999999999999999 }                         // 不相等
+Token.ltInt512   { amount0: -99999999999999999999999999, amount1: 0 }                                  // 小于
+Token.gtInt512   { amount0: 123456789123456789, amount1: -123456789123456789 }                          // 大于
+Token.leInt512   { amount0: 88888888888888888888, amount1: 88888888888888888888 }                       // 小于等于（等于）
+Token.geInt512   { amount0: 9999999999999999999999999, amount1: 8888888888888888888888888 }             // 大于等于（大于）
+
+Token.addInt512     { amount0: 6703903964971298549787012499102923063739682910296196688861780721860882015036773488400937149083451713845015929093243025426876941405973284973216824503042000, amount1: 94 }  // 靠近 MAX
+Token.subInt512     { amount0: -10000000000000000000000000, amount1: 9999999999999999999999999 }  // 跨零减法
+Token.multiInt512   { amount0: -1000000000000000, amount1: -3000000000000 }  // 负负得正
+Token.divInt512     { amount0: 1000000000000000000000, amount1: 1000000000000000 }  // 整除
+Token.remInt512     { amount0: 987654321987654321987654321, amount1: 1000000000000 }  // 取余
+
+// Token.negInt512 { amount0: 111 }
+// Token.addAddInt512 { amount0: 111 }
+// Token.divDivInt512 { amount0: 111 }
+// Token.addInplaceInt512 { amount0: 111, amount1:222 }
+// Token.subInplaceInt512 { amount0: 222, amount1:111 }
+// Token.multiInplaceInt512 { amount0: 111, amount1:222 }
+// Token.divInplaceInt512 { amount0: 111, amount1:222 }
+// Token.remInplaceInt512 { amount0: 111, amount1:222 }
+
+chain.info
+
+stopwatch.restart
+chain.run
+stopwatch.report
+
+chain.info
+
+viz.profiling

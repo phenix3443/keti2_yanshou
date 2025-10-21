@@ -1,0 +1,28 @@
+random.reseed
+allocate.address 1024
+chain.gaslimit 256
+
+chain.deploy @1 test_encrypt.gcl
+
+log.highlight "Encrypt test"
+
+Encrypt.setM @0 {im:[1]}
+
+// SM1 key must be 16 bytes, the standard SM1 key in hex: 40bb12dd6a8273867f3529d354b4a026, in base64: QLsS3WqCc4Z/NSnTVLSgJg==
+Encrypt.setPk @0 {ipk: "QLsS3WqCc4Z/NSnTVLSgJg=="}
+// Encrypt.testSM1 @0 {}
+Encrypt.testSM4 @0 {}
+Encrypt.setPk @0 {ipk: "LS0tLS1CRUdJTiBTTTIgUEFSQU1FVEVSUy0tLS0tCkJnZ3FnUnpQVlFHQ0xRPT0KLS0tLS1FTkQgU00yIFBBUkFNRVRFUlMtLS0tLQotLS0tLUJFR0lOIFBSSVZBVEUgS0VZLS0tLS0KTUlHSUFnRUFNQlFHQ0NxQkhNOVZBWUl0QmdncWdSelBWUUdDTFFSdE1Hc0NBUUVFSUx6TWIzOU14OEhndGhibwpFM1lPZ0Vrbzk3REpEUEtrcE5ERFo0S1F6ZjZKb1VRRFFnQUVST01SN1dDcERkK2FFY29Mbm5XZkVkSUlKbXBZCkpNUGhRcnEvZzVwalp0c2wwTmNsM0s2WUt6YXRJdVNhcFN5ZkdMcjRxcG1MUlhWTGt4V3VJOTRZRWc9PQotLS0tLUVORCBQUklWQVRFIEtFWS0tLS0tCg=="}
+Encrypt.setPuk @0 {ipuk: "LS0tLS1CRUdJTiBQVUJMSUMgS0VZLS0tLS0KTUZvd0ZBWUlLb0VjejFVQmdpMEdDQ3FCSE05VkFZSXRBMElBQkVUakVlMWdxUTNmbWhIS0M1NTFueEhTQ0NacQpXQ1RENFVLNnY0T2FZMmJiSmREWEpkeXVtQ3MyclNMa21xVXNueGk2K0txWmkwVjFTNU1WcmlQZUdCST0KLS0tLS1FTkQgUFVCTElDIEtFWS0tLS0tCg=="}
+Encrypt.TestSM2 @0 {}
+Encrypt.testSM3 @0 {}
+
+chain.info
+
+stopwatch.restart
+chain.run
+stopwatch.report
+
+chain.info
+
+viz.profiling

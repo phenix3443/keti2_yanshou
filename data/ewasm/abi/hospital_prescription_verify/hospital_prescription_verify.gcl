@@ -1,0 +1,97 @@
+contract BpmnContract {
+    enum FlowState {
+        Initial_state,
+        NoPrescription_state,
+        Success_state,
+        InvalidSignature_state,
+        GetDoctorInfo_state,
+        GetPrescription_state,
+        SignPrescription_state,
+        VerifyPrescription_state
+    }
+    struct Doctor {
+        string name;
+        string department;
+        string gender;
+        uint64 age;
+    }
+    event NoPrescription_Event();
+    event Success_Event();
+    event InvalidSignature_Event();
+    @address FlowState state;
+    @address Doctor doctorInfo;
+    @address string prescription;
+    @address string sk_sm2;
+    @address string signedPrescription;
+    @address string pk_sm2;
+    @address bool verifyResult;
+    @address function int32 execute(string pk_sm2_input, Doctor doctorInfo_input, string sk_sm2_input, string prescription_input) public export {
+        state = FlowState.Initial_state;
+        pk_sm2 = pk_sm2_input;
+        doctorInfo = doctorInfo_input;
+        sk_sm2 = sk_sm2_input;
+        prescription = prescription_input;
+        signedPrescription = "";
+        while (true) {
+            if (state == FlowState.Initial_state) {
+                Initial_state_transition();
+                state = FlowState.GetDoctorInfo_state;
+            } else if (state == FlowState.NoPrescription_state) {
+                NoPrescription_state_transition();
+                break;
+            } else if (state == FlowState.Success_state) {
+                Success_state_transition();
+                break;
+            } else if (state == FlowState.InvalidSignature_state) {
+                InvalidSignature_state_transition();
+                break;
+            } else if (state == FlowState.GetDoctorInfo_state) {
+                GetDoctorInfo_state_transition();
+                state = FlowState.GetPrescription_state;
+            } else if (state == FlowState.GetPrescription_state) {
+                GetPrescription_state_transition();
+                if (prescription.length() > 0u64) {
+                    state = FlowState.SignPrescription_state;
+                } else {
+                    state = FlowState.NoPrescription_state;
+                }
+            } else if (state == FlowState.SignPrescription_state) {
+                SignPrescription_state_transition();
+                state = FlowState.VerifyPrescription_state;
+            } else if (state == FlowState.VerifyPrescription_state) {
+                VerifyPrescription_state_transition();
+                if (verifyResult == true) {
+                    state = FlowState.Success_state;
+                } else {
+                    state = FlowState.InvalidSignature_state;
+                }
+            }
+        }
+        return 0;
+    }
+    @address function Initial_state_transition() {
+        // Handle bpmn:StartEvent logic here
+    }
+    @address function NoPrescription_state_transition() {
+        // Handle bpmn:EndEvent logic here
+        emit NoPrescription_Event();
+    }
+    @address function Success_state_transition() {
+        // Handle bpmn:EndEvent logic here
+        emit Success_Event();
+    }
+    @address function InvalidSignature_state_transition() {
+        // Handle bpmn:EndEvent logic here
+        emit InvalidSignature_Event();
+    }
+    @address function GetDoctorInfo_state_transition() {
+    }
+    @address function GetPrescription_state_transition() {
+    }
+    @address function SignPrescription_state_transition() {
+        signedPrescription.set(__util.base64_encode(__util.sm2_sign(__util.base64_decode(prescription), __util.base64_decode(sk_sm2))));
+    }
+    @address function VerifyPrescription_state_transition() {
+        verifyResult = __util.sm2_verify(__util.base64_decode(prescription), __util.base64_decode(signedPrescription), __util.base64_decode(pk_sm2));
+    }
+}

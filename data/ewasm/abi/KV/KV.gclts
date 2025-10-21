@@ -1,0 +1,15 @@
+allocate.address 16
+chain.gaslimit 128
+
+chain.deploy @0 KV.gcl
+
+KV.set @0 {"key": "test", "value": "test"}
+chain.run
+
+KV.get @0 {"sender": "$@0$", "key": "test"}
+chain.run
+
+stopwatch.restart
+chain.run
+chain.info
+stopwatch.report

@@ -1,0 +1,98 @@
+contract Token {
+    // function constInt512() export
+    // {
+    //     int512 amount0 = 100000;
+    // }
+    // function assignInt512(int512 amount0) export
+    // {
+    //     int512 amount1 = amount0;
+    // }
+    // 逻辑运算
+    function eqInt512(int512 amount0, int512 amount1) export
+    {
+        __debug.print(amount0, "=", amount1, ": ", amount0 == amount1);
+    }
+    function neqInt512(int512 amount0, int512 amount1) export
+    {
+        __debug.print(amount0, "!=", amount1, ": ", amount0 != amount1);
+    }
+    function ltInt512(int512 amount0, int512 amount1) export
+    {
+        __debug.print(amount0, "<", amount1, ": ", amount0 < amount1);
+    }
+    function gtInt512(int512 amount0, int512 amount1) export
+    {
+        __debug.print(amount0, ">", amount1, ": ", amount0 > amount1);
+    }
+    function leInt512(int512 amount0, int512 amount1) export
+    {
+        __debug.print(amount0, "<=", amount1, ": ", amount0 <= amount1);
+    }
+    function geInt512(int512 amount0, int512 amount1) export
+    {
+        __debug.print(amount0, ">=", amount1, ": ", amount0 >= amount1);
+    }
+    // 算数运算
+    function addInt512(int512 amount0, int512 amount1) export
+    {
+        __debug.print(amount0, "+", amount1, ": ", amount0 + amount1);
+    }
+    function subInt512(int512 amount0, int512 amount1) export
+    {
+        __debug.print(amount0, "-", amount1, ": ", amount0 - amount1);
+    }
+    function multiInt512(int512 amount0, int512 amount1) export
+    {
+        __debug.print(amount0, "*", amount1, ": ", amount0 * amount1);
+    }
+    function divInt512(int512 amount0, int512 amount1) export
+    {
+        __debug.print(amount0, "/", amount1, ": ", amount0 / amount1);
+    }
+    function remInt512(int512 amount0, int512 amount1) export
+    {
+        __debug.print(amount0, "%", amount1, ": ", amount0 % amount1);
+    }
+
+    // 组合运算
+    // function addInplaceInt512(int512 amount0, int512 amount1) export
+    // {
+    //     amount0 += amount1;
+    //     return amount0;
+    // }
+    // function subInplaceInt512(int512 amount0, int512 amount1) export
+    // {
+    //     amount0 -= amount1;
+    //     return amount0;
+    // }
+    // function multiInplaceInt512(int512 amount0, int512 amount1) export
+    // {
+    //     amount0 *= amount1;
+    //     return amount0;
+    // }
+    // function divInplaceInt512(int512 amount0, int512 amount1) export
+    // {
+    //     amount0 /= amount1;
+    //     return amount0;
+    // }
+    // function remInplaceInt512(int512 amount0, int512 amount1) export
+    // {
+    //     amount0 %= amount1;
+    //     return amount0;
+    // }
+
+    // function negInt512(int512 amount0) export
+    // {
+    //     return -amount0;
+    // }
+    // function addAddInt512(int512 amount0) export
+    // {
+    //     amount0++;
+    //     return amount0;
+    // }
+    // function divDivInt512(int512 amount0) export
+    // {
+    //     amount0--;
+    //     return amount0;
+    // }
+}

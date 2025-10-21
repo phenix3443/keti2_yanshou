@@ -1,0 +1,112 @@
+contract Token {
+     // 逻辑运算
+    function eqUInt512(uint512 amount0, uint512 amount1) export
+    {
+        __debug.print(amount0, "=", amount1, ": ", amount0 == amount1);
+    }
+    function neqUInt512(uint512 amount0, uint512 amount1) export
+    {
+        __debug.print(amount0, "!=", amount1, ": ", amount0 != amount1);
+    }
+    function ltUInt512(uint512 amount0, uint512 amount1) export
+    {
+        __debug.print(amount0, "<", amount1, ": ", amount0 < amount1);
+    }
+    function gtUInt512(uint512 amount0, uint512 amount1) export
+    {
+        __debug.print(amount0, ">", amount1, ": ", amount0 > amount1);
+    }
+    function leUInt512(uint512 amount0, uint512 amount1) export
+    {
+        __debug.print(amount0, "<=", amount1, ": ", amount0 <= amount1);
+    }
+    function geUInt512(uint512 amount0, uint512 amount1) export
+    {
+        __debug.print(amount0, ">=", amount1, ": ", amount0 >= amount1);
+    }
+    // 算数运算
+    function addUInt512(uint512 amount0, uint512 amount1) export
+    {
+        __debug.print(amount0, "+", amount1, ": ", amount0 + amount1);
+    }
+    function subUInt512(uint512 amount0, uint512 amount1) export
+    {
+        __debug.print(amount0, "-", amount1, ": ", amount0 - amount1);
+    }
+    function multiUInt512(uint512 amount0, uint512 amount1) export
+    {
+        __debug.print(amount0, "*", amount1, ": ", amount0 * amount1);
+    }
+    function divUInt512(uint512 amount0, uint512 amount1) export
+    {
+        __debug.print(amount0, "/", amount1, ": ", amount0 / amount1);
+    }
+    function remUInt512(uint512 amount0, uint512 amount1) export
+    {
+        __debug.print(amount0, "%", amount1, ": ", amount0 % amount1);
+    }
+
+    // // 组合运算
+    // function addInplaceUInt512(uint512 amount0, uint512 amount1) export
+    // {
+    //     amount0 += amount1;
+    //     return amount0;
+    // }
+    // function subInplaceUInt512(uint512 amount0, uint512 amount1) export
+    // {
+    //     amount0 -= amount1;
+    //     return amount0;
+    // }
+    // function multiInplaceUInt512(uint512 amount0, uint512 amount1) export
+    // {
+    //     amount0 *= amount1;
+    //     return amount0;
+    // }
+    // function divInplaceUInt512(uint512 amount0, uint512 amount1) export
+    // {
+    //     amount0 /= amount1;
+    //     return amount0;
+    // }
+    // function remInplaceUInt512(uint512 amount0, uint512 amount1) export
+    // {
+    //     amount0 %= amount1;
+    //     return amount0;
+    // }
+
+    // // 位运算
+    // function notUInt512(uint512 amount0) export
+    // {
+    //     return ~amount0;
+    // }
+    // function andUInt512(uint512 amount0, uint512 amount1) export
+    // {
+    //     return amount0 & amount1;
+    // }
+    // function orUInt512(uint512 amount0, uint512 amount1) export
+    // {
+    //     return amount0 | amount1;
+    // }
+    // function xorUInt512(uint512 amount0, uint512 amount1) export
+    // {
+    //     return amount0 ^ amount1;
+    // }
+    // function shlUInt512(uint512 amount0, uint512 amount1) export
+    // {
+    //     return amount0 << amount1;
+    // }
+    // function shrUInt512(uint512 amount0, uint512 amount1) export
+    // {
+    //     return amount0 >> amount1;
+    // }
+    // // 一元算术运算
+    // function addAddUInt512(uint512 amount0) export
+    // {
+    //     amount0++;
+    //     return amount0;
+    // }
+    // function divDivUInt512(uint512 amount0) export
+    // {
+    //     amount0--;
+    //     return amount0;
+    // }
+}

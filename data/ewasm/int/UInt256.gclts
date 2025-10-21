@@ -1,0 +1,52 @@
+random.reseed
+allocate.address 10
+chain.gaslimit 256
+
+chain.deploy @1 UInt256.gcl
+
+// MAX = 115792089237316195423570985008687907853269984665640564039457584007913129639935
+
+Token.eqUInt256   { amount0: 99999999999999999999999999, amount1: 99999999999999999999999999 }  // 相等
+Token.neqUInt256  { amount0: 123456789, amount1: 987654321 }                                    // 不相等
+Token.ltUInt256   { amount0: 0, amount1: 88888888888888888888888888 }                           // 小于
+Token.gtUInt256   { amount0: 88888888888888888888888888, amount1: 0 }                           // 大于
+Token.leUInt256   { amount0: 77777777777777777777777777, amount1: 77777777777777777777777777 }  // 小于等于（等于）
+Token.geUInt256   { amount0: 99999999999999999999999999, amount1: 1 }                           // 大于等于（大于）
+
+Token.eqUInt256  { amount0: 115792089237316195423570985008687907853269984665640564039457584007913129639935, amount1: 115792089237316195423570985008687907853269984665640564039457584007913129639935 }  // MAX
+Token.geUInt256  { amount0: 115792089237316195423570985008687907853269984665640564039457584007913129639935, amount1: 0 }
+
+Token.addUInt256     { amount0: 115792089237316195423570985008687907853269984665640564039457584007913129639900, amount1: 35 }  // 靠近 MAX，测试加法边界
+Token.subUInt256     { amount0: 1000000000000000000000, amount1: 999999999999999999999 }  // 小幅减法
+Token.multiUInt256   { amount0: 1234567890123456789, amount1: 9876543210987654321 }        // 大整数乘法
+Token.divUInt256     { amount0: 1000000000000000000000, amount1: 1000000 }                 // 整除
+Token.remUInt256     { amount0: 99999999999999999999999999, amount1: 77777 }               // 取余
+
+Token.subUInt256  { amount0: 111, amount1: 222 }  // 下溢（应触发异常或归零）
+Token.divUInt256  { amount0: 123456789, amount1: 0 }  // 除以零（应异常）
+Token.remUInt256  { amount0: 987654321, amount1: 0 }  // 模零（应异常）
+Token.addUInt256  { amount0: 115792089237316195423570985008687907853269984665640564039457584007913129639935, amount1: 1 }  // 溢出
+
+// Token.notUInt256 { amount0: 111 }
+// Token.addAddUInt256 { amount0: 111 }
+// Token.divDivUInt256 { amount0: 111 }
+// Token.addInplaceUInt256 { amount0: 111, amount1:222 }
+// Token.subInplaceUInt256 { amount0: 222, amount1:111 }
+// Token.multiInplaceUInt256 { amount0: 111, amount1:222 }
+// Token.divInplaceUInt256 { amount0: 111, amount1:222 }
+// Token.remInplaceUInt256 { amount0: 111, amount1:222 }
+// Token.andUInt256 { amount0: 111, amount1:222 }
+// Token.orUInt256 { amount0: 111, amount1:222 }
+// Token.xorUInt256 { amount0: 111, amount1:222 }
+// Token.shlUInt256 { amount0: 16, amount1:1 }
+// Token.shrUInt256 { amount0: 1, amount1:1 }
+
+chain.info
+
+stopwatch.restart
+chain.run
+stopwatch.report
+
+chain.info
+
+viz.profiling

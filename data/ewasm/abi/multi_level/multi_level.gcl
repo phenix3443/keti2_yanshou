@@ -1,0 +1,205 @@
+contract MultiLevel {
+    enum FlowState {
+        Initial_state,
+        success_state,
+        failure_state,
+        CreateItems_state,
+        CreateTasks_state,
+        AssociateTaskQues_state,
+        FillQues_state,
+        TopCheck_state,
+        FinalStep_state,
+        ComposeQuestions_state,
+        MidReceiveQues_state,
+        BasicReceiveQues_state,
+        ComposeAns_state,
+        CheckQuesInput_state,
+        ManualCheck_state,
+        CountFail_state,
+        GiveReason_state,
+        AssignMidAddr_state,
+        AssginBasicAddr_state,
+        DeleteBasicAddr_state
+    }
+    struct Items {
+        uint64 uintQuestion;
+        string strQuestion;
+    }
+    struct Answer {
+        uint64 uintAnswer;
+        string strAnswer;
+    }
+    event success_Event();
+    event failure_Event();
+    @address FlowState state;
+    @address Items items;
+    @address string task;
+    @address string questions;
+    @address string finalQuestion;
+    @address Answer answer;
+    @address bool topCheckResult;
+    @address string finalAns;
+    @address bool midCheckResult;
+    @address bool midFinalResult;
+    @address uint64 failTimes;
+    @address string reason;
+    @address address midAddr;
+    @address address basicAddr;
+    @address address confirmRemovedAddr;
+    @address map<address, bool> role_top_map;
+    @address map<address, bool> role_basic_map;
+    @address map<address, bool> role_mid_map;
+    @address function int32 execute(bool topCheckResult_input, string reason_input, Items items_input, string task_input, Answer answer_input, bool midFinalResult_input) public export {
+        state = FlowState.Initial_state;
+        topCheckResult = topCheckResult_input;
+        reason = reason_input;
+        items = items_input;
+        task = task_input;
+        answer = answer_input;
+        midFinalResult = midFinalResult_input;
+        failTimes = 0u64;
+        while (true) {
+            if (state == FlowState.Initial_state) {
+                Initial_state_transition();
+                state = FlowState.CreateItems_state;
+            } else if (state == FlowState.success_state) {
+                success_state_transition();
+                break;
+            } else if (state == FlowState.failure_state) {
+                failure_state_transition();
+                break;
+            } else if (state == FlowState.CreateItems_state) {
+                CreateItems_state_transition();
+                state = FlowState.ComposeQuestions_state;
+            } else if (state == FlowState.CreateTasks_state) {
+                CreateTasks_state_transition();
+                state = FlowState.AssociateTaskQues_state;
+            } else if (state == FlowState.AssociateTaskQues_state) {
+                AssociateTaskQues_state_transition();
+                state = FlowState.AssignMidAddr_state;
+            } else if (state == FlowState.FillQues_state) {
+                FillQues_state_transition();
+                state = FlowState.ComposeAns_state;
+            } else if (state == FlowState.TopCheck_state) {
+                TopCheck_state_transition();
+                if (topCheckResult == true) {
+                    state = FlowState.FinalStep_state;
+                } else {
+                    state = FlowState.GiveReason_state;
+                }
+            } else if (state == FlowState.FinalStep_state) {
+                FinalStep_state_transition();
+                state = FlowState.success_state;
+            } else if (state == FlowState.ComposeQuestions_state) {
+                ComposeQuestions_state_transition();
+                state = FlowState.CreateTasks_state;
+            } else if (state == FlowState.MidReceiveQues_state) {
+                MidReceiveQues_state_transition();
+                state = FlowState.AssginBasicAddr_state;
+            } else if (state == FlowState.BasicReceiveQues_state) {
+                BasicReceiveQues_state_transition();
+                state = FlowState.FillQues_state;
+            } else if (state == FlowState.ComposeAns_state) {
+                ComposeAns_state_transition();
+                state = FlowState.CheckQuesInput_state;
+            } else if (state == FlowState.CheckQuesInput_state) {
+                CheckQuesInput_state_transition();
+                state = FlowState.ManualCheck_state;
+            } else if (state == FlowState.ManualCheck_state) {
+                ManualCheck_state_transition();
+                if (midFinalResult == false) {
+                    state = FlowState.CountFail_state;
+                } else {
+                    state = FlowState.TopCheck_state;
+                }
+            } else if (state == FlowState.CountFail_state) {
+                CountFail_state_transition();
+                if (failTimes > 1u64) {
+                    state = FlowState.DeleteBasicAddr_state;
+                } else {
+                    state = FlowState.FillQues_state;
+                }
+            } else if (state == FlowState.GiveReason_state) {
+                GiveReason_state_transition();
+                if (hash(reason) == hash("mid")) {
+                    state = FlowState.ManualCheck_state;
+                } else {
+                    state = FlowState.CountFail_state;
+                }
+            } else if (state == FlowState.AssignMidAddr_state) {
+                AssignMidAddr_state_transition();
+                state = FlowState.MidReceiveQues_state;
+            } else if (state == FlowState.AssginBasicAddr_state) {
+                AssginBasicAddr_state_transition();
+                state = FlowState.BasicReceiveQues_state;
+            } else if (state == FlowState.DeleteBasicAddr_state) {
+                DeleteBasicAddr_state_transition();
+                state = FlowState.failure_state;
+            }
+        }
+        return 0;
+    }
+    @address function Initial_state_transition() {
+        // Handle bpmn:StartEvent logic here
+    }
+    @address function success_state_transition() {
+        // Handle bpmn:EndEvent logic here
+        emit success_Event();
+    }
+    @address function failure_state_transition() {
+        // Handle bpmn:EndEvent logic here
+        emit failure_Event();
+    }
+    @address function CreateItems_state_transition() {
+    }
+    @address function CreateTasks_state_transition() {
+    }
+    @address function AssociateTaskQues_state_transition() {
+        finalQuestion = task;
+        finalQuestion.append(questions);
+    }
+    @address function FillQues_state_transition() {
+    }
+    @address function TopCheck_state_transition() {
+    }
+    @address function FinalStep_state_transition() {
+    }
+    @address function ComposeQuestions_state_transition() {
+        questions = items.strQuestion;
+        questions.append( string(items.uintQuestion));
+    }
+    @address function MidReceiveQues_state_transition() {
+    }
+    @address function BasicReceiveQues_state_transition() {
+    }
+    @address function ComposeAns_state_transition() {
+        finalAns = "Answer is:";
+        finalAns.append(answer.strAnswer);
+        finalAns.append( string(answer.uintAnswer));
+    }
+    @address function CheckQuesInput_state_transition() {
+        midCheckResult = finalAns.length() > 40u16;
+    }
+    @address function ManualCheck_state_transition() {
+    }
+    @address function CountFail_state_transition() {
+        failTimes = failTimes + 1u64;
+    }
+    @address function GiveReason_state_transition() {
+    }
+    @address function AssignMidAddr_state_transition() {
+        if (role_top_map[__transaction.get_sender()]) {
+            role_mid_map[midAddr] = true;
+        }
+    }
+    @address function AssginBasicAddr_state_transition() {
+        if (role_mid_map[__transaction.get_sender()]) {
+            role_basic_map[basicAddr] = true;
+        }
+    }
+    @address function DeleteBasicAddr_state_transition() {
+        if (role_mid_map[__transaction.get_sender()]) {
+            role_basic_map.erase(confirmRemovedAddr);
+        }
+    }
+}

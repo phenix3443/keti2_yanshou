@@ -1,0 +1,105 @@
+random.reseed
+allocate.address
+chain.gaslimit 256
+
+chain.deploy @1 loan.gcl
+
+log.highlight "Loan test"
+
+log.highlight "Loan test: Loan Success Event"
+BpmnContract.execute @all {
+    acceptedCompanyTypes_input: { "n2q6wvq956nymeqwzh95hj6ctvw54wz0thh6t9p74yfk4m7qfj70": false, "t3d7ne5wj9wp1d6a7hk7g4vmcjxfj9kc9zhjg7sgwhv9yv244zdg": true },
+    creditReport_input: {
+        delayTimes: 1,
+        queryTimes: 1,
+        creditCardNumber: 123456789,
+        realEstateNumber: 987654321,
+        companyType: "Tech",
+        haveHousingFund: true
+    },
+    applyForm_input: {
+        name: "Alice",
+        id: "112233445566778899",
+        mobilephone: "13800138000",
+        residentialAddress: "123 Main St, City, Country",
+        loanAmount: 360000,
+        loanAmountPermonth: 10000,
+        loanMonths: 36,
+        returningMethods: "Monthly",
+        cardId: "1234-5678-9012-3456"
+    },
+    balances_input: {"bf678arbwtp4k40xrwsjzq2vwk7b0xvbv78fnmjzsb0j233hm2t56rj4r4": 999999999000},
+    bank_input: "bf678arbwtp4k40xrwsjzq2vwk7b0xvbv78fnmjzsb0j233hm2t56rj4r4"
+}
+chain.run
+chain.info
+
+
+log.highlight "Loan test: Apply Failure Event"
+BpmnContract.execute @all {
+    acceptedCompanyTypes_input: { "n2q6wvq956nymeqwzh95hj6ctvw54wz0thh6t9p74yfk4m7qfj70": true },
+    creditReport_input: {
+        delayTimes: 1,
+        queryTimes: 1,
+        creditCardNumber: 123456789,
+        realEstateNumber: 987654321,
+        companyType: "Tech",
+        haveHousingFund: true
+    },
+    applyForm_input: {
+        name: "Alice",
+        id: "666999333",
+        mobilephone: "+8613800138000",
+        residentialAddress: "123 Main St, City, Country",
+        loanAmount: 60000,
+        loanAmountPermonth: 5000,
+        loanMonths: 12,
+        returningMethods: "Monthly",
+        cardId: "1234-5678-9012-3456"
+    },
+    balances_input: {},
+    bank_input: "bf678arbwtp4k40xrwsjzq2vwk7b0xvbv78fnmjzsb0j233hm2t56rj4r4"
+}
+chain.run
+chain.info
+
+log.highlight "Loan test: Report Failure Event"
+BpmnContract.execute @all {
+    acceptedCompanyTypes_input: { "n2q6wvq956nymeqwzh95hj6ctvw54wz0thh6t9p74yfk4m7qfj70": false },
+    creditReport_input: {
+        delayTimes: 1,
+        queryTimes: 1,
+        creditCardNumber: 123456789,
+        realEstateNumber: 987654321,
+        companyType: "Tech",
+        haveHousingFund: true
+    },
+    applyForm_input: {
+        name: "Alice",
+        id: "112233445566778899",
+        mobilephone: "13800138000",
+        residentialAddress: "123 Main St, City, Country",
+        loanAmount: 360000,
+        loanAmountPermonth: 10000,
+        loanMonths: 36,
+        returningMethods: "Monthly",
+        cardId: "1234-5678-9012-3456"
+    },
+    balances_input: {"bf678arbwtp4k40xrwsjzq2vwk7b0xvbv78fnmjzsb0j233hm2t56rj4r4": 999999999000},
+    bank_input: "bf678arbwtp4k40xrwsjzq2vwk7b0xvbv78fnmjzsb0j233hm2t56rj4r4"
+}
+chain.run
+chain.info
+
+log "Executing"
+stopwatch.restart
+chain.run
+stopwatch.report
+chain.info
+
+viz.addr @random
+viz.addr @3 BpmnContract
+viz.addr @all
+
+viz.profiling
+

@@ -1,0 +1,44 @@
+random.reseed
+allocate.address 10
+chain.gaslimit 256
+
+chain.deploy @1 Int128.gcl
+
+// Token.constInt128 {}
+// Token.assignInt128 { amount0: 111}
+log.highlight " 比较类测试用例"
+Token.eqInt128   { amount0: 123456789123456789, amount1: 123456789123456789 }  // 相等
+Token.neqInt128  { amount0: 123, amount1: 456 }                                // 不相等
+Token.ltInt128   { amount0: -1000, amount1: 0 }                                // 小于
+Token.gtInt128   { amount0: 1000, amount1: -1000 }                             // 大于
+Token.leInt128   { amount0: 500, amount1: 500 }                                // 小于等于（等于情况）
+Token.geInt128   { amount0: 999, amount1: 888 }                                // 大于等于（大于情况）
+
+log.highlight "极值测试用例"
+
+log.highlight "算术类测试用例"
+Token.addInt128     { amount0: 9223372036854775807, amount1: 1 }          // 测试溢出边界
+Token.subInt128     { amount0: -100, amount1: -200 }                      // 负负得正
+Token.multiInt128   { amount0: -1234, amount1: 5678 }                     // 正负相乘
+Token.divInt128     { amount0: 1000000, amount1: 1000 }                   // 整除
+Token.remInt128     { amount0: 123456789, amount1: 10000 }                // 取余
+
+// Token.negInt128 { amount0: 111 }
+// Token.addAddInt128 { amount0: 111 }
+// Token.divDivInt128 { amount0: 111 }
+// Token.addInplaceInt128 { amount0: 111, amount1:222 }
+// Token.subInplaceInt128 { amount0: 222, amount1:111 }
+// Token.multiInplaceInt128 { amount0: 111, amount1:222 }
+// Token.divInplaceInt128 { amount0: 111, amount1:222 }
+// Token.remInplaceInt128 { amount0: 111, amount1:222 }
+
+
+chain.info
+
+stopwatch.restart
+chain.run
+stopwatch.report
+
+chain.info
+
+viz.profiling

@@ -1,0 +1,149 @@
+contract Loan {
+    enum FlowState {
+        Initial_state,
+        LoanSuccess_state,
+        ApplyFailure_state,
+        ReportFailure_state,
+        InputApply_state,
+        InputReport_state,
+        GenerateLoanAgreement_state,
+        ReleaseLoan_state,
+        GetAmountPerMonth_state,
+        ShowAgreement_state,
+        VerifyApply_state,
+        VerifyReport_state
+    }
+    struct Apply {
+        string name;
+        string id;
+        string mobilephone;
+        string residentialAddress;
+        uint64 loanAmount;
+        uint64 loanAmountPermonth;
+        uint64 loanMonths;
+        string returningMethods;
+        string cardId;
+    }
+    struct Report {
+        uint64 delayTimes;
+        uint64 queryTimes;
+        uint64 creditCardNumber;
+        uint64 realEstateNumber;
+        string companyType;
+        bool haveHousingFund;
+    }
+    struct Agreement {
+        string name;
+        uint64 loanAmountPermonth;
+        uint64 loanMonths;
+    }
+    event LoanSuccess_Event();
+    event ApplyFailure_Event();
+    event ReportFailure_Event();
+    @address FlowState state;
+    @address Apply applyForm;
+    @address Report creditReport;
+    @address Agreement agreement;
+    @address address bank;
+    @address map<address, uint64> balances;
+    @address uint64 acceptedLoanMonths;
+    @address bool applyResult;
+    @address map<hash, bool> acceptedCompanyTypes;
+    @address bool reportResult;
+    @address function int32 execute(address bank_input, Apply applyForm_input, map<address, uint64> balances_input, Report creditReport_input, map<hash, bool> acceptedCompanyTypes_input) public export {
+        state = FlowState.Initial_state;
+        bank = bank_input;
+        applyForm = applyForm_input;
+        balances = balances_input;
+        creditReport = creditReport_input;
+        acceptedLoanMonths = 36u64;
+        acceptedCompanyTypes = acceptedCompanyTypes_input;
+        while (true) {
+            if (state == FlowState.Initial_state) {
+                Initial_state_transition();
+                state = FlowState.InputApply_state;
+            } else if (state == FlowState.LoanSuccess_state) {
+                LoanSuccess_state_transition();
+                break;
+            } else if (state == FlowState.ApplyFailure_state) {
+                ApplyFailure_state_transition();
+                break;
+            } else if (state == FlowState.ReportFailure_state) {
+                ReportFailure_state_transition();
+                break;
+            } else if (state == FlowState.InputApply_state) {
+                InputApply_state_transition();
+                state = FlowState.GetAmountPerMonth_state;
+            } else if (state == FlowState.InputReport_state) {
+                InputReport_state_transition();
+                state = FlowState.VerifyReport_state;
+            } else if (state == FlowState.GenerateLoanAgreement_state) {
+                GenerateLoanAgreement_state_transition();
+                state = FlowState.ShowAgreement_state;
+            } else if (state == FlowState.ReleaseLoan_state) {
+                ReleaseLoan_state_transition();
+                state = FlowState.LoanSuccess_state;
+            } else if (state == FlowState.GetAmountPerMonth_state) {
+                GetAmountPerMonth_state_transition();
+                state = FlowState.VerifyApply_state;
+            } else if (state == FlowState.ShowAgreement_state) {
+                ShowAgreement_state_transition();
+                state = FlowState.ReleaseLoan_state;
+            } else if (state == FlowState.VerifyApply_state) {
+                VerifyApply_state_transition();
+                if (applyResult == true) {
+                    state = FlowState.InputReport_state;
+                } else {
+                    state = FlowState.ApplyFailure_state;
+                }
+            } else if (state == FlowState.VerifyReport_state) {
+                VerifyReport_state_transition();
+                if (reportResult==true) {
+                    state = FlowState.GenerateLoanAgreement_state;
+                } else {
+                    state = FlowState.ReportFailure_state;
+                }
+            }
+        }
+        return 0;
+    }
+    @address function Initial_state_transition() {
+        // Handle bpmn:StartEvent logic here
+    }
+    @address function LoanSuccess_state_transition() {
+        // Handle bpmn:EndEvent logic here
+        emit LoanSuccess_Event();
+    }
+    @address function ApplyFailure_state_transition() {
+        // Handle bpmn:EndEvent logic here
+        emit ApplyFailure_Event();
+    }
+    @address function ReportFailure_state_transition() {
+        // Handle bpmn:EndEvent logic here
+        emit ReportFailure_Event();
+    }
+    @address function InputApply_state_transition() {
+    }
+    @address function InputReport_state_transition() {
+    }
+    @address function GenerateLoanAgreement_state_transition() {
+        agreement.name = applyForm.name;
+        agreement.loanAmountPermonth = applyForm.loanAmountPermonth;
+        agreement.loanMonths = applyForm.loanMonths;
+    }
+    @address function ReleaseLoan_state_transition() {
+        balances[__transaction.get_sender()] += applyForm.loanAmount;
+        balances[bank] -= applyForm.loanAmount;
+    }
+    @address function GetAmountPerMonth_state_transition() {
+        applyForm.loanAmountPermonth = applyForm.loanAmount / applyForm.loanMonths;
+    }
+    @address function ShowAgreement_state_transition() {
+    }
+    @address function VerifyApply_state_transition() {
+        applyResult = (applyForm.id.length() == 18u64) && (applyForm.mobilephone.length() == 11u64) && (applyForm.name.length() != 0u64) && (applyForm.cardId.length() != 0u64) && (applyForm.residentialAddress.length() != 0u64) && (applyForm.loanAmount >= 0u64) && (applyForm.loanMonths >= acceptedLoanMonths);
+    }
+    @address function VerifyReport_state_transition() {
+        reportResult = (creditReport.delayTimes <= 5u64) && (creditReport.queryTimes <= 24u64) && (creditReport.haveHousingFund == true) && (creditReport.realEstateNumber >= 1u64) && (acceptedCompanyTypes[hash(creditReport.companyType)] == true);
+    }
+}

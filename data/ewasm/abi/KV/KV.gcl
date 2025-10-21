@@ -1,0 +1,22 @@
+contract KV {
+    @address string data;
+
+    @address function set(string key, string value) public export {
+        address sender = __transaction.get_sender();
+        __debug.print("set start",", sender:", sender, ", key:", key, ", value:", value);
+        hash key_hash = hash(string(sender).append(key));
+        __debug.print("set start, key_hash:", key_hash);
+        address key_addr = address(key_hash);
+        relay@key_addr (^key_addr, ^value) {
+            data = value;
+            __debug.print("set success, key:", key_addr, ", value:", data);
+        }
+    }
+
+    @address function get(address sender, string key) public export {
+        address key_addr = address(hash(string(sender).append(key)));
+        relay@key_addr (^key_addr) {
+            __debug.print("get success, key:", key_addr, ", value:", data);
+        }
+    }
+}

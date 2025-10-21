@@ -1,0 +1,113 @@
+contract Token {
+    // 逻辑运算
+    function eqUInt128(uint128 amount0, uint128 amount1) export
+    {
+        __debug.print(amount0, "=", amount1, ": ", amount0 == amount1);
+    }
+    function neqUInt128(uint128 amount0, uint128 amount1) export
+    {
+        __debug.print(amount0, "!=", amount1, ": ", amount0 != amount1);
+    }
+    function ltUInt128(uint128 amount0, uint128 amount1) export
+    {
+        __debug.print(amount0, "<", amount1, ": ", amount0 < amount1);
+    }
+    function gtUInt128(uint128 amount0, uint128 amount1) export
+    {
+        __debug.print(amount0, ">", amount1, ": ", amount0 > amount1);
+    }
+    function leUInt128(uint128 amount0, uint128 amount1) export
+    {
+        __debug.print(amount0, "<=", amount1, ": ", amount0 <= amount1);
+    }
+    function geUInt128(uint128 amount0, uint128 amount1) export
+    {
+        __debug.print(amount0, ">=", amount1, ": ", amount0 >= amount1);
+    }
+
+    // 算数运算
+    function addUInt128(uint128 amount0, uint128 amount1) export
+    {
+        __debug.print(amount0, "+", amount1, ": ", amount0 + amount1);
+    }
+    function subUInt128(uint128 amount0, uint128 amount1) export
+    {
+        __debug.print(amount0, "-", amount1, ": ", amount0 - amount1);
+    }
+    function multiUInt128(uint128 amount0, uint128 amount1) export
+    {
+        __debug.print(amount0, "*", amount1, ": ", amount0 * amount1);
+    }
+    function divUInt128(uint128 amount0, uint128 amount1) export
+    {
+        __debug.print(amount0, "/", amount1, ": ", amount0 / amount1);
+    }
+    function remUInt128(uint128 amount0, uint128 amount1) export
+    {
+        __debug.print(amount0, "%", amount1, ": ", amount0 % amount1);
+    }
+
+    // // 组合运算
+    // function addInplaceUInt128(uint128 amount0, uint128 amount1) export
+    // {
+    //     amount0 += amount1;
+    //     return amount0;
+    // }
+    // function subInplaceUInt128(uint128 amount0, uint128 amount1) export
+    // {
+    //     amount0 -= amount1;
+    //     return amount0;
+    // }
+    // function multiInplaceUInt128(uint128 amount0, uint128 amount1) export
+    // {
+    //     amount0 *= amount1;
+    //     return amount0;
+    // }
+    // function divInplaceUInt128(uint128 amount0, uint128 amount1) export
+    // {
+    //     amount0 /= amount1;
+    //     return amount0;
+    // }
+    // function remInplaceUInt128(uint128 amount0, uint128 amount1) export
+    // {
+    //     amount0 %= amount1;
+    //     return amount0;
+    // }
+
+    // // 位运算
+    // function notUInt128(uint128 amount0) export
+    // {
+    //     return ~amount0;
+    // }
+    // function andUInt128(uint128 amount0, uint128 amount1) export
+    // {
+    //     return amount0 & amount1;
+    // }
+    // function orUInt128(uint128 amount0, uint128 amount1) export
+    // {
+    //     return amount0 | amount1;
+    // }
+    // function xorUInt128(uint128 amount0, uint128 amount1) export
+    // {
+    //     return amount0 ^ amount1;
+    // }
+    // function shlUInt128(uint128 amount0, uint128 amount1) export
+    // {
+    //     return amount0 << amount1;
+    // }
+    // function shrUInt128(uint128 amount0, uint128 amount1) export
+    // {
+    //     return amount0 >> amount1;
+    // }
+    // // 一元算术运算
+    // function addAddUInt128(uint128 amount0) export
+    // {
+    //     amount0++;
+    //     return amount0;
+    // }
+    // function divDivUInt128(uint128 amount0) export
+    // {
+    //     amount0--;
+    //     return amount0;
+    // }
+}

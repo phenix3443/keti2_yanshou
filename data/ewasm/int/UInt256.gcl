@@ -1,0 +1,112 @@
+contract Token {
+    // 逻辑运算
+    function eqUInt256(uint256 amount0, uint256 amount1) export
+    {
+        __debug.print(amount0, "=", amount1, ": ", amount0 == amount1);
+    }
+    function neqUInt256(uint256 amount0, uint256 amount1) export
+    {
+        __debug.print(amount0, "!=", amount1, ": ", amount0 != amount1);
+    }
+    function ltUInt256(uint256 amount0, uint256 amount1) export
+    {
+        __debug.print(amount0, "<", amount1, ": ", amount0 < amount1);
+    }
+    function gtUInt256(uint256 amount0, uint256 amount1) export
+    {
+        __debug.print(amount0, ">", amount1, ": ", amount0 > amount1);
+    }
+    function leUInt256(uint256 amount0, uint256 amount1) export
+    {
+        __debug.print(amount0, "<=", amount1, ": ", amount0 <= amount1);
+    }
+    function geUInt256(uint256 amount0, uint256 amount1) export
+    {
+        __debug.print(amount0, ">=", amount1, ": ", amount0 >= amount1);
+    }
+    // 算数运算
+    function addUInt256(uint256 amount0, uint256 amount1) export
+    {
+        __debug.print(amount0, "+", amount1, ": ", amount0 + amount1);
+    }
+    function subUInt256(uint256 amount0, uint256 amount1) export
+    {
+        __debug.print(amount0, "-", amount1, ": ", amount0 - amount1);
+    }
+    function multiUInt256(uint256 amount0, uint256 amount1) export
+    {
+        __debug.print(amount0, "*", amount1, ": ", amount0 * amount1);
+    }
+    function divUInt256(uint256 amount0, uint256 amount1) export
+    {
+        __debug.print(amount0, "/", amount1, ": ", amount0 / amount1);
+    }
+    function remUInt256(uint256 amount0, uint256 amount1) export
+    {
+        __debug.print(amount0, "%", amount1, ": ", amount0 % amount1);
+    }
+
+    // // 组合运算
+    // function addInplaceUInt256(uint256 amount0, uint256 amount1) export
+    // {
+    //     amount0 += amount1;
+    //     return amount0;
+    // }
+    // function subInplaceUInt256(uint256 amount0, uint256 amount1) export
+    // {
+    //     amount0 -= amount1;
+    //     return amount0;
+    // }
+    // function multiInplaceUInt256(uint256 amount0, uint256 amount1) export
+    // {
+    //     amount0 *= amount1;
+    //     return amount0;
+    // }
+    // function divInplaceUInt256(uint256 amount0, uint256 amount1) export
+    // {
+    //     amount0 /= amount1;
+    //     return amount0;
+    // }
+    // function remInplaceUInt256(uint256 amount0, uint256 amount1) export
+    // {
+    //     amount0 %= amount1;
+    //     return amount0;
+    // }
+
+    // // 位运算
+    // function notUInt256(uint256 amount0) export
+    // {
+    //     return ~amount0;
+    // }
+    // function andUInt256(uint256 amount0, uint256 amount1) export
+    // {
+    //     return amount0 & amount1;
+    // }
+    // function orUInt256(uint256 amount0, uint256 amount1) export
+    // {
+    //     return amount0 | amount1;
+    // }
+    // function xorUInt256(uint256 amount0, uint256 amount1) export
+    // {
+    //     return amount0 ^ amount1;
+    // }
+    // function shlUInt256(uint256 amount0, uint256 amount1) export
+    // {
+    //     return amount0 << amount1;
+    // }
+    // function shrUInt256(uint256 amount0, uint256 amount1) export
+    // {
+    //     return amount0 >> amount1;
+    // }
+    // // 一元算术运算
+    // function addAddUInt256(uint256 amount0) export
+    // {
+    //     amount0++;
+    //     return amount0;
+    // }
+    // function divDivUInt256(uint256 amount0) export
+    // {
+    //     amount0--;
+    //     return amount0;
+    // }
+}

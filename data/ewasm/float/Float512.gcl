@@ -1,0 +1,79 @@
+contract Token {
+    // 逻辑运算
+    function eqFloat512(float512 amount0, float512 amount1) export
+    {
+        __debug.print(amount0, "=", amount1, ": ", amount0 == amount1);
+    }
+    function neqFloat512(float512 amount0, float512 amount1) export
+    {
+        __debug.print(amount0, "!=", amount1, ": ", amount0 != amount1);
+    }
+    function ltFloat512(float512 amount0, float512 amount1) export
+    {
+        __debug.print(amount0, "<", amount1, ": ", amount0 < amount1);
+    }
+    function gtFloat512(float512 amount0, float512 amount1) export
+    {
+        __debug.print(amount0, ">", amount1, ": ", amount0 > amount1);
+    }
+    function leFloat512(float512 amount0, float512 amount1) export
+    {
+        __debug.print(amount0, "<=", amount1, ": ", amount0 <= amount1);
+    }
+    function geFloat512(float512 amount0, float512 amount1) export
+    {
+        __debug.print(amount0, ">=", amount1, ": ", amount0 >= amount1);
+    }
+    // 算数运算
+    function addFloat512(float512 amount0, float512 amount1) export
+    {
+        __debug.print(amount0, "+", amount1, ": ", amount0 + amount1);
+    }
+    function subFloat512(float512 amount0, float512 amount1) export
+    {
+        __debug.print(amount0, "-", amount1, ": ", amount0 - amount1);
+    }
+    function multiFloat512(float512 amount0, float512 amount1) export
+    {
+        __debug.print(amount0, "*", amount1, ": ", amount0 * amount1);
+    }
+    function divFloat512(float512 amount0, float512 amount1) export
+    {
+        __debug.print(amount0, "/", amount1, ": ", amount0 / amount1);
+    }
+
+    // // 组合运算
+    // function addInplaceFloat512(float512 amount0, float512 amount1) export
+    // {
+    //     amount0 += amount1;
+    //     return amount0;
+    // }
+    // function subInplaceFloat512(float512 amount0, float512 amount1) export
+    // {
+    //     amount0 -= amount1;
+    //     return amount0;
+    // }
+    // function multiInplaceFloat512(float512 amount0, float512 amount1) export
+    // {
+    //     amount0 *= amount1;
+    //     return amount0;
+    // }
+    // function divInplaceFloat512(float512 amount0, float512 amount1) export
+    // {
+    //     amount0 /= amount1;
+    //     return amount0;
+    // }
+
+    // function constFloat512() export
+    // {
+    //     float512 amount0 = 100000.0;
+    // }
+    // function assignFloat512(float512 amount0) export
+    // {
+    //     float512 amount1 = amount0;
+    // }
+    // function negFloat512(float512 amount0) export
+    // {
+    //     return -amount0;
+    // }
+}

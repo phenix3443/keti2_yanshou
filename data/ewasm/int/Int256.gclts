@@ -1,0 +1,44 @@
+random.reseed
+allocate.address 10
+chain.gaslimit 256
+
+chain.deploy @1 Int256.gcl
+
+// Token.constInt256 {}
+// Token.assignInt256 { amount0: 111}
+
+Token.eqInt256    { amount0: 987654321987654321, amount1: 987654321987654321 }  // 相等
+Token.neqInt256   { amount0: -100, amount1: 100 }                               // 不相等
+Token.ltInt256    { amount0: -9223372036854775808, amount1: -1 }                // 小于
+Token.gtInt256    { amount0: 1, amount1: -9223372036854775808 }                 // 大于
+Token.leInt256    { amount0: 42, amount1: 42 }                                  // 小于等于（等于）
+Token.geInt256    { amount0: 9223372036854775807, amount1: 9223372036854775806 } // 大于等于（大于）
+
+Token.eqInt256   { amount0: -57896044618658097711785492504343953926634992332820282019728792003956564819968, amount1: -57896044618658097711785492504343953926634992332820282019728792003956564819968 }  // int256 min
+Token.geInt256   { amount0: 57896044618658097711785492504343953926634992332820282019728792003956564819967, amount1: 0 }  // int256 max
+
+Token.addInt256     { amount0: 57896044618658097711785492504343953926634992332820282019728792003956564819957, amount1: 5 }              // 靠近溢出边界
+Token.subInt256     { amount0: -5000, amount1: 2000 }                 // 负数减正数
+Token.multiInt256   { amount0: -1000000, amount1: -3000 }             // 负数乘负数
+Token.divInt256     { amount0: 1000000000000, amount1: 1000000 }      // 整除
+Token.remInt256     { amount0: 123456789123456789, amount1: 10000 }   // 非整除取余
+
+// Token.negInt256 { amount0: 111 }
+// Token.addAddInt256 { amount0: 111 }
+// Token.divDivInt256 { amount0: 111 }
+// Token.addInplaceInt256 { amount0: 111, amount1:222 }
+// Token.subInplaceInt256 { amount0: 222, amount1:111 }
+// Token.multiInplaceInt256 { amount0: 111, amount1:222 }
+// Token.divInplaceInt256 { amount0: 111, amount1:222 }
+// Token.remInplaceInt256 { amount0: 111, amount1:222 }
+
+
+chain.info
+
+stopwatch.restart
+chain.run
+stopwatch.report
+
+chain.info
+
+viz.profiling

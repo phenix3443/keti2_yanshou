@@ -1,0 +1,42 @@
+contract Encrypt{
+	@address array<uint8> m;
+	@address string pk;
+	@address string puk;
+
+	@address function setM(array<uint8> im) export {
+		m = im;
+	}
+	@address function setPk(string ipk) export{
+		pk = ipk;
+	}
+
+	@address function setPuk(string ipuk) export{
+		puk = ipuk;
+	}
+
+	@address function testSM1() export{
+		const array<uint8> encrypted = __util.sm1_encrypt(m, __util.base64_decode(pk));
+		const array<uint8> decrypted = __util.sm1_decrypt(encrypted, __util.base64_decode(pk));
+		__debug.assert(m[uint32(0)]==decrypted[uint32(0)], "data != decrypted");
+		__debug.print("testSM1 success");
+	}
+
+	@address function TestSM2() export{
+		const array<uint8> sign = __util.sm2_sign(m, __util.base64_decode(pk));
+		__debug.assert(__util.sm2_verify(m, sign, __util.base64_decode(puk)), "verify failed");
+		__debug.print("testSM2 success");
+
+	}
+
+	@address function testSM3() export{
+		const array<uint8> hashed = __util.sm3(m);
+		__debug.print("testSM3 hash result: ", __util.hex_encode(hashed));
+	}
+
+	@address function testSM4() export{
+		const array<uint8> encrypted = __util.sm4_encrypt(m, __util.base64_decode(pk));
+		const array<uint8> decrypted = __util.sm4_decrypt(encrypted, __util.base64_decode(pk));
+		__debug.assert(m[uint32(0)]==decrypted[uint32(0)], "data != decrypted");
+		__debug.print("testSM4 success");
+	}
+}

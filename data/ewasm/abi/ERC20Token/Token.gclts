@@ -1,0 +1,28 @@
+allocate.address 1024
+chain.gaslimit 128
+
+chain.deploy @0 Token.gcl={"_owner":"$@0$", "_name":"Token", "_symbol":"TA", "_decimals":8, "init_supply":100000000000000000}
+
+Token.approve @0 {spender: "$@1$", value: 100000000}
+
+Token.transfer @0 {to: "$@2$", value: 2222222}
+chain.run
+
+Token.transferFrom @1 {from: "$@0$", to: "$@3$", value: 6666666}
+chain.run
+
+viz.addr @all
+viz.shard #g
+
+log.highlight "performance test"
+state.set Token.address @all { balance:100, allowed:{} }
+Token.transfer*$~count$ @random { to:"$@random$", value:1 }
+chain.info
+
+stopwatch.restart
+chain.run
+chain.info
+stopwatch.report
+
+viz.profiling
+
