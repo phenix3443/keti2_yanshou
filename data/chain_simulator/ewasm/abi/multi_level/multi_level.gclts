@@ -7,17 +7,17 @@ chain.deploy @1 multi_level.gcl
 log.highlight "Multi level test"
 
 log.highlight "Multi level test: Success Event"
-BpmnContract.execute @all { task_input: "Fill in questionnaire", topCheckResult_input: true, midFinalResult_input: true, reason_input: "All good", items_input: { uintQuestion: 42, strQuestion: "What is your name?" }, answer_input: { uintAnswer: 42, strAnswer: "Alice" } }
+MultiLevel.execute @all { task_input: "Fill in questionnaire", topCheckResult_input: true, midFinalResult_input: true, reason_input: "All good", items_input: { uintQuestion: 42, strQuestion: "What is your name?" }, answer_input: { uintAnswer: 42, strAnswer: "Alice" } }
 chain.run
 chain.info
 
 log.highlight "Multi level test: Failure Event at Mid Level"
-BpmnContract.execute @all { task_input: "Fill in questionnaire", topCheckResult_input: true, midFinalResult_input: false, reason_input: "Mid Invalid", items_input: { uintQuestion: 42, strQuestion: "What is your name?" }, answer_input: { uintAnswer: 42, strAnswer: "Alice" } }
+MultiLevel.execute @all { task_input: "Fill in questionnaire", topCheckResult_input: true, midFinalResult_input: false, reason_input: "Mid Invalid", items_input: { uintQuestion: 42, strQuestion: "What is your name?" }, answer_input: { uintAnswer: 42, strAnswer: "Alice" } }
 chain.run
 chain.info
 
 log.highlight "Multi level test: Failure Event at Top Level"
-BpmnContract.execute @all { task_input: "Fill in questionnaire", topCheckResult_input: false, midFinalResult_input: true, reason_input: "Top Invalid", items_input: { uintQuestion: 42, strQuestion: "What is your name?" }, answer_input: { uintAnswer: 42, strAnswer: "Alice" } }
+MultiLevel.execute @all { task_input: "Fill in questionnaire", topCheckResult_input: false, midFinalResult_input: true, reason_input: "Top Invalid", items_input: { uintQuestion: 42, strQuestion: "What is your name?" }, answer_input: { uintAnswer: 42, strAnswer: "Alice" } }
 chain.run
 chain.info
 

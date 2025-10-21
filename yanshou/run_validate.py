@@ -78,16 +78,16 @@ class DataTypesValidator:
             self.chsimu_path
         )  # 工作目录是chsimu所在的目录
         self.test_results = []
-        
+
         # 密码学指令映射相关
         self.crypto_operations: List[CryptoOperationInfo] = []
-        
+
         # Gas指令映射相关
         self.gas_operations: List[GasOperationInfo] = []
-        
+
         # 特殊指令映射相关（包括gas、event、exception等）
         self.special_operations: List[SpecialOperationInfo] = []
-        
+
         # 数值操作符映射相关
         self.numeric_operations: List[NumericOperationInfo] = []
 
@@ -223,17 +223,17 @@ class DataTypesValidator:
             rel_path = os.path.relpath(root, self.test_dir)
             if rel_path == ".":
                 rel_path = "根目录"
-            
+
             # 分别收集 gcl 和 gclts 文件
             root_gcl_files = []
             root_gclts_files = []
-            
+
             for file in files:
                 if file.endswith(".gcl"):
                     root_gcl_files.append(file)
                 elif file.endswith(".gclts"):
                     root_gclts_files.append(file)
-            
+
             # 只有当目录中有相关文件时才添加到字典中
             if root_gcl_files:
                 gcl_files[rel_path] = sorted(root_gcl_files)
@@ -805,7 +805,7 @@ class DataTypesValidator:
                     # 跳过 hex_encode emoji
                     # "hex_encode": "📝"
                 }.get(op.operation, "🔧")
-                
+
                 report_content += f"- {operation_emoji} **{op.operation}** (行 {op.line_number})\n"
                 report_content += f"  - GCL代码: `{op.gcl_content}`\n"
 
@@ -853,7 +853,7 @@ class DataTypesValidator:
                         "event": "📢", "result.record": "📋", "exception": "⚠️",
                         "gas.cost": "⛽", "gas.check": "🔍", "garbage.collect": "🗑️"
                     }.get(op.operation, "🔧")
-                    
+
                     report_content += f"- {operation_emoji} **{op.operation}** (行 {op.line_number})\n"
                     report_content += f"  - GCL代码: `{op.gcl_content}`\n"
                     report_content += f"  - 映射状态: {'✅ 成功' if op.found_in_wat else '❌ 失败'}\n"
@@ -1167,49 +1167,49 @@ class DataTypesValidator:
             "successful_mappings": 0,
             "failed_mappings": 0
         }
-        
+
         # 检查是否在 encrypt 目录中
         if "encrypt" not in gclts_file:
             return crypto_result
-            
+
         try:
             # 分析GCL文件中的密码学操作
             gcl_file = gclts_file.replace(".gclts", ".gcl")
             if os.path.exists(gcl_file):
                 crypto_result["gcl_crypto_operations"] = self._parse_gcl_crypto_operations(gcl_file)
-            
+
             # 分析WAT文件中的密码学操作
             wat_crypto_functions = self._parse_wat_crypto_operations(gclts_file)
             crypto_result["wat_crypto_operations"] = wat_crypto_functions
-            
+
             # 检查映射关系
             crypto_result["mapping_results"] = self._check_crypto_mapping(
-                crypto_result["gcl_crypto_operations"], 
+                crypto_result["gcl_crypto_operations"],
                 wat_crypto_functions
             )
-            
+
             # 统计结果
             crypto_result["total_crypto_ops"] = len(crypto_result["gcl_crypto_operations"])
             successful = sum(1 for result in crypto_result["mapping_results"].values() if result[0])
             crypto_result["successful_mappings"] = successful
             crypto_result["failed_mappings"] = crypto_result["total_crypto_ops"] - successful
-            
+
         except Exception as e:
             print(f"⚠️ 分析密码学操作时出错: {e}")
-            
+
         return crypto_result
 
     def _parse_gcl_crypto_operations(self, gcl_file: str) -> List[CryptoOperationInfo]:
         """解析GCL文件中的密码学操作"""
         crypto_ops = []
-        
+
         try:
             with open(gcl_file, 'r', encoding='utf-8') as f:
                 lines = f.readlines()
-                
+
             for i, line in enumerate(lines, 1):
                 line = line.strip()
-                
+
                 # 识别各种密码学函数调用
                 if "__util.sm1_encrypt" in line:
                     crypto_ops.append(CryptoOperationInfo(
@@ -1284,28 +1284,28 @@ class DataTypesValidator:
                 #         line_number=i,
                 #         gcl_content=line
                 #     ))
-                    
+
         except Exception as e:
             print(f"⚠️ 解析GCL密码学操作时出错: {e}")
-            
+
         return crypto_ops
 
     def _parse_wat_crypto_operations(self, gclts_file: str) -> List[str]:
         """解析WAT文件中的密码学操作，返回找到的函数调用列表"""
         found_crypto_functions = []
-        
+
         # 查找对应的wat文件和extend.wat文件 - 修复路径查找逻辑
         test_dir_name = os.path.basename(os.path.dirname(gclts_file))
         base_name = os.path.basename(gclts_file).replace(".gclts", "")
-        
+
         wat_files_to_check = []
-        
+
         # 1. 直接在GCLTS文件所在目录查找对应的WAT文件
         gclts_dir = os.path.dirname(gclts_file)
         wat_file_path = os.path.join(gclts_dir, f"{base_name}.wat")
         if os.path.exists(wat_file_path):
             wat_files_to_check.append(("WAT", wat_file_path))
-        
+
         # 2. 然后查找bin_files目录中的.extend.wat文件
         bin_dir = os.path.join(
             os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -1313,7 +1313,7 @@ class DataTypesValidator:
             "bin_files",
             test_dir_name,
         )
-        
+
         if os.path.exists(bin_dir):
             extend_wat_file = os.path.join(bin_dir, f"{base_name}.extend.wat")
             if os.path.exists(extend_wat_file):
@@ -1324,15 +1324,15 @@ class DataTypesValidator:
                     if file.endswith(".extend.wat"):
                         wat_files_to_check.append(("EXTEND.WAT", os.path.join(bin_dir, file)))
                         break
-        
+
         if not wat_files_to_check:
             print(f"⚠️ 未找到对应的WAT文件: {base_name}")
             return found_crypto_functions
-        
+
         # 定义需要搜索的加密函数
         crypto_functions_to_find = [
             "GCLUtil_SM1Enc",
-            "GCLUtil_SM1Dec", 
+            "GCLUtil_SM1Dec",
             "GCLUtil_SM2Sign",
             "GCLUtil_SM2Verify",
             "GCLUtil_SM3",
@@ -1343,30 +1343,30 @@ class DataTypesValidator:
             "GCLUtil_Keccak256",
             "GCLUtil_Base64Decode"
         ]
-        
+
         try:
             for file_type, file_path in wat_files_to_check:
                 print(f"✅ 搜索{file_type}文件中的密码学函数: {file_path}")
-                
+
                 with open(file_path, 'r', encoding='utf-8') as f:
                     wat_content = f.read()
-                
+
                 for function_name in crypto_functions_to_find:
                     # 搜索函数调用（call $函数名）
                     pattern = rf'call \${re.escape(function_name)}'
                     if re.search(pattern, wat_content) and function_name not in found_crypto_functions:
                         found_crypto_functions.append(function_name)
                         print(f"  🔧 找到函数调用: {function_name}")
-                        
+
         except Exception as e:
             print(f"⚠️ 解析WAT密码学操作时出错: {e}")
-            
+
         return found_crypto_functions
 
     def _check_crypto_mapping(self, gcl_ops: List[CryptoOperationInfo], wat_functions: List[str]) -> Dict[str, tuple]:
         """检查密码学指令映射"""
         mapping_results = {}
-        
+
         # 定义GCL操作到WAT函数和预期指令的映射关系
         operation_mappings = {
             "sm1_encrypt": ("GCLUtil_SM1Enc", "sm1.enc"),
@@ -1381,14 +1381,14 @@ class DataTypesValidator:
             "keccak256_hash": ("GCLUtil_Keccak256", "keccak256.hash"),
             "base64_decode": ("GCLUtil_Base64Decode", "base64.decode")
         }
-        
+
         for gcl_op in gcl_ops:
             op_key = f"{gcl_op.line_number}:{gcl_op.operation}"
             mapping = operation_mappings.get(gcl_op.operation)
-            
+
             if mapping:
                 expected_wat_function, expected_instruction = mapping
-                
+
                 if expected_wat_function in wat_functions:
                     # 找到了对应的WAT函数
                     gcl_op.found_in_wat = True
@@ -1404,7 +1404,7 @@ class DataTypesValidator:
                 gcl_op.found_in_wat = False
                 gcl_op.wat_instruction = "未找到"
                 mapping_results[op_key] = (False, "无法确定预期WAT函数")
-                
+
         return mapping_results
 
     def _analyze_gas_operations(self, gclts_file: str) -> Dict[str, Any]:
@@ -1423,26 +1423,26 @@ class DataTypesValidator:
             "successful_mappings": 0,
             "failed_mappings": 0
         }
-        
+
         # 检查是否在 other 目录中
         if "other" not in gclts_file:
             return gas_result
-            
+
         try:
             # 分析WAT文件中的Gas操作
             gas_result["gas_operations"] = self._parse_wat_gas_operations(gclts_file)
-            
+
             # 统计结果
             gas_result["total_gas_ops"] = len(gas_result["gas_operations"])
             successful = sum(1 for gas_op in gas_result["gas_operations"] if gas_op.found_in_wat)
             gas_result["successful_mappings"] = successful
             gas_result["failed_mappings"] = gas_result["total_gas_ops"] - successful
-            
+
         except Exception as e:
             print(f"⚠️ 分析Gas操作时出错: {e}")
-            
+
         return gas_result
-    
+
     def _analyze_special_operations(self, gclts_file: str) -> Dict[str, Any]:
         """
         分析特殊操作映射（包括gas、event、exception等）
@@ -1462,23 +1462,23 @@ class DataTypesValidator:
             "successful_mappings": 0,
             "failed_mappings": 0
         }
-        
+
         # 检查是否在 other 目录中
         if "other" not in gclts_file:
             return special_result
-            
+
         try:
             # 分析GCL文件中的特殊操作
             gcl_file = gclts_file.replace(".gclts", ".gcl")
             if os.path.exists(gcl_file):
                 special_result["gcl_special_operations"] = self._parse_gcl_special_operations(gcl_file)
-            
+
             # 分析WAT文件中的特殊操作
             special_result["wat_special_operations"] = self._parse_wat_special_operations(gclts_file)
-            
+
             # 合并所有特殊操作
             all_special_ops = []
-            
+
             # 添加从GCL解析的操作
             for gcl_op in special_result["gcl_special_operations"]:
                 all_special_ops.append(SpecialOperationInfo(
@@ -1488,7 +1488,7 @@ class DataTypesValidator:
                     found_in_wat=False,
                     description=self._get_special_operation_description(gcl_op.operation)
                 ))
-            
+
             # 添加从WAT检测的操作
             for wat_op in special_result["wat_special_operations"]:
                 # 检查是否已经有对应的GCL操作
@@ -1497,7 +1497,7 @@ class DataTypesValidator:
                     if self._matches_wat_instruction(op.operation, wat_op.operation):
                         existing_op = op
                         break
-                
+
                 if existing_op:
                     existing_op.found_in_wat = True
                     existing_op.wat_instruction = wat_op.wat_instruction if wat_op.wat_instruction else wat_op.operation
@@ -1511,7 +1511,7 @@ class DataTypesValidator:
                             if op.operation == logical_operation:
                                 existing_logical_op = op
                                 break
-                        
+
                         if existing_logical_op:
                             # 更新已存在的操作
                             existing_logical_op.found_in_wat = wat_op.found_in_wat
@@ -1531,38 +1531,38 @@ class DataTypesValidator:
                             if op.operation == wat_op.operation:
                                 existing_wat_op = op
                                 break
-                        
+
                         if not existing_wat_op:
                             all_special_ops.append(SpecialOperationInfo(
                                 operation=wat_op.operation,
                                 found_in_wat=wat_op.found_in_wat,
                                 description=wat_op.description
                             ))
-            
+
             special_result["special_operations"] = all_special_ops
-            
+
             # 统计结果
             special_result["total_special_ops"] = len(all_special_ops)
             successful = sum(1 for op in all_special_ops if op.found_in_wat)
             special_result["successful_mappings"] = successful
             special_result["failed_mappings"] = special_result["total_special_ops"] - successful
-            
+
         except Exception as e:
             print(f"⚠️ 分析特殊操作时出错: {e}")
-            
+
         return special_result
 
     def _parse_gcl_special_operations(self, gcl_file: str) -> List[SpecialOperationInfo]:
         """解析GCL文件中的特殊操作"""
         special_ops = []
-        
+
         try:
             with open(gcl_file, 'r', encoding='utf-8') as f:
                 lines = f.readlines()
-                
+
             for i, line in enumerate(lines, 1):
                 line = line.strip()
-                
+
                 # 识别各种特殊操作
                 if "emit " in line:
                     special_ops.append(SpecialOperationInfo(
@@ -1585,33 +1585,33 @@ class DataTypesValidator:
                         gcl_content=line,
                         description="异常处理操作"
                     ))
-                    
+
         except Exception as e:
             print(f"⚠️ 解析GCL特殊操作时出错: {e}")
-            
+
         return special_ops
 
     def _parse_wat_special_operations(self, gclts_file: str) -> List[SpecialOperationInfo]:
         """解析WAT文件中的特殊操作，返回实际的WAT函数名"""
         special_ops = []
-        
+
         # 查找对应的wat文件和extend.wat文件
         test_dir_name = os.path.basename(os.path.dirname(gclts_file))
         base_name = os.path.basename(gclts_file).replace(".gclts", "")
-        
+
         wat_files_to_check = []
-        
+
         # 1. 先查找wat_files目录中的.wat文件
         wat_files_dir = os.path.join(
             os.path.dirname(os.path.abspath(__file__)),
             "wat_files",
             test_dir_name
         )
-        
+
         wat_file_path = os.path.join(wat_files_dir, f"{base_name}.wat")
         if os.path.exists(wat_file_path):
             wat_files_to_check.append(("WAT", wat_file_path))
-        
+
         # 2. 然后查找bin_files目录中的.extend.wat文件
         bin_dir = os.path.join(
             os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -1619,7 +1619,7 @@ class DataTypesValidator:
             "bin_files",
             test_dir_name,
         )
-        
+
         if os.path.exists(bin_dir):
             extend_wat_file = os.path.join(bin_dir, f"{base_name}.extend.wat")
             if os.path.exists(extend_wat_file):
@@ -1630,11 +1630,11 @@ class DataTypesValidator:
                     if file.endswith(".extend.wat"):
                         wat_files_to_check.append(("EXTEND.WAT", os.path.join(bin_dir, file)))
                         break
-        
+
         if not wat_files_to_check:
             print(f"⚠️ 未找到对应的WAT文件: {base_name}")
             return special_ops
-        
+
         # 定义特殊指令映射：WAT函数名 -> 逻辑指令名
         special_function_mappings = {
             "prlrt::burn_gas_unsigned_long_long_": "gas.cost",
@@ -1644,14 +1644,14 @@ class DataTypesValidator:
             "GCLResult_Record": "result.record",
             "call $env.GCLResult_Record": "result.record"
         }
-        
+
         try:
             for file_type, file_path in wat_files_to_check:
                 print(f"✅ 搜索{file_type}文件中的特殊函数: {file_path}")
-                
+
                 with open(file_path, 'r', encoding='utf-8') as f:
                     wat_content = f.read()
-                
+
                 # 检查特殊函数
                 for wat_function, logical_instruction in special_function_mappings.items():
                     if wat_function in wat_content:
@@ -1661,7 +1661,7 @@ class DataTypesValidator:
                             if op.operation == logical_instruction:
                                 existing_op = op
                                 break
-                        
+
                         if existing_op:
                             # 更新已存在的操作
                             if not existing_op.found_in_wat:
@@ -1676,7 +1676,7 @@ class DataTypesValidator:
                                 description=self._get_special_operation_description(logical_instruction)
                             ))
                             print(f"  🔧 找到特殊函数: {wat_function} → {logical_instruction}")
-                
+
                 # 检查其他独立的逻辑指令（没有特定WAT函数名的）
                 other_instructions = ["gas.check", "garbage.collect", "event"]
                 for instruction in other_instructions:
@@ -1687,7 +1687,7 @@ class DataTypesValidator:
                             if op.operation == instruction:
                                 existing_op = op
                                 break
-                        
+
                         if not existing_op:
                             special_ops.append(SpecialOperationInfo(
                                 operation=instruction,
@@ -1696,25 +1696,25 @@ class DataTypesValidator:
                                 description=self._get_special_operation_description(instruction)
                             ))
                             print(f"  🔧 找到指令: {instruction}")
-                        
+
         except Exception as e:
             print(f"⚠️ 解析WAT特殊操作时出错: {e}")
-            
+
         return special_ops
 
     def _analyze_numeric_operations(self, gclts_file: str):
         """分析数值操作符映射"""
         if not self.use_ewasm or not any(dir_name in gclts_file for dir_name in ["int", "float", "bigint"]):
             return
-            
+
         print("🔧 分析数值操作符映射...")
-        
+
         # 获取对应的.gcl文件
         gcl_file = gclts_file.replace('.gclts', '.gcl')
         if not os.path.exists(gcl_file):
             print(f"⚠️ 未找到对应的GCL文件: {gcl_file}")
             return
-            
+
         # 解析GCL和WAT中的数值操作
         numeric_result = {
             "gcl_numeric_operations": self._parse_gcl_numeric_operations(gcl_file),
@@ -1725,27 +1725,27 @@ class DataTypesValidator:
             "failed_numeric_ops": 0,
             "numeric_success_rate": 0.0
         }
-        
+
         # 检查映射关系
         self._check_numeric_mapping(numeric_result)
-        
+
         # 存储结果
         self.numeric_operations = numeric_result["numeric_operations"]
-        
+
         print(f"🔍 找到 {numeric_result['total_numeric_ops']} 个数值操作符")
         print(f"✅ 成功映射: {numeric_result['successful_numeric_ops']}")
         print(f"❌ 失败映射: {numeric_result['failed_numeric_ops']}")
-        
+
         return numeric_result
 
     def _parse_gcl_numeric_operations(self, gcl_file: str) -> List[NumericOperationInfo]:
         """解析GCL文件中的数值操作符"""
         numeric_ops = []
-        
+
         try:
             with open(gcl_file, 'r', encoding='utf-8') as f:
                 lines = f.readlines()
-                
+
             # 数值操作符映射（参考gcl_ewasm_mapping_checker.py的逻辑）
             operator_mappings = {
                 "==": {"instruction": "eq", "pattern": r'\b\w+\s*==\s*\w+'},
@@ -1760,10 +1760,10 @@ class DataTypesValidator:
                 "/": {"instruction": "div", "pattern": r'\b\w+\s*/\s*\w+'},  # 先用 div，后面会根据类型调整
                 "%": {"instruction": "rem", "pattern": r'\b\w+\s*%\s*\w+'}   # 先用 rem，后面会根据类型调整
             }
-            
+
             for i, line in enumerate(lines, 1):
                 line = line.strip()
-                
+
                 # 检查每个操作符
                 for operator, mapping in operator_mappings.items():
                     if operator in line and not line.startswith("//"):
@@ -1785,14 +1785,14 @@ class DataTypesValidator:
                             data_type = "bigint"
                         else:
                             data_type = "i128"  # 默认
-                            
+
                         # 根据数据类型和操作符生成正确的指令（参考gcl_ewasm_mapping_checker.py）
                         instruction = mapping['instruction']
-                        
+
                         # 对于float类型的比较操作，参考gcl_ewasm_mapping_checker.py的逻辑，不检查指令映射
                         if instruction == "eq" and data_type.startswith("f"):
                             continue  # 跳过float的比较操作
-                        
+
                         if instruction == "div":
                             if data_type.startswith("f"):  # float类型
                                 instruction = "div"
@@ -1807,39 +1807,39 @@ class DataTypesValidator:
                                 instruction = "rem"
                             else:  # 整数类型 - 根据gcl_ewasm_mapping_checker.py，都使用rem_s
                                 instruction = "rem_s"
-                                
+
                         expected_instruction = f"{data_type}.{instruction}"
-                        
+
                         numeric_ops.append(NumericOperationInfo(
                             operator=operator,
                             line_number=i,
                             gcl_content=line,
                             expected_instruction=expected_instruction
                         ))
-                        
+
         except Exception as e:
             print(f"⚠️ 解析GCL数值操作时出错: {e}")
-            
+
         return numeric_ops
 
     def _parse_wat_numeric_operations(self, gclts_file: str) -> Dict[str, str]:
         """解析WAT文件中的数值指令，返回实际函数名到预期指令的映射"""
         found_mappings = {}  # 实际函数名 -> 预期指令
-        
+
         try:
             # 获取对应的.wat文件（参考gcl_ewasm_mapping_checker.py的逻辑）
             gclts_basename = os.path.splitext(os.path.basename(gclts_file))[0]
             test_dir_name = os.path.basename(os.path.dirname(gclts_file))
-            
+
             # 查找预编译的WAT文件 - 修复路径查找逻辑
             # WAT文件实际在data/chain_simulator/ewasm/目录下
             gclts_dir = os.path.dirname(gclts_file)
             wat_file = None
-            
+
             # 直接在GCLTS文件所在目录查找对应的WAT文件
             expected_wat_filename = f"{gclts_basename}.wat"
             expected_wat_path = os.path.join(gclts_dir, expected_wat_filename)
-            
+
             if os.path.exists(expected_wat_path):
                 wat_file = expected_wat_path
             else:
@@ -1849,16 +1849,16 @@ class DataTypesValidator:
                         if file.endswith('.wat'):
                             wat_file = os.path.join(gclts_dir, file)
                             break
-            
+
             if not wat_file or not os.path.exists(wat_file):
                 print(f"⚠️ 未找到对应的WAT文件: {wat_file}")
                 return found_mappings
-                
+
             print(f"🔍 检查WAT文件: {os.path.basename(wat_file)} (对应 {os.path.basename(gclts_file)})")
-            
+
             with open(wat_file, 'r', encoding='utf-8') as f:
                 wat_content = f.read()
-            
+
             # 检查整数函数调用（Int128/256/512 使用 GCLLongInt_）
             int_functions = [
                 ('GCLLongInt_Add_128', 'i128.add'),
@@ -1880,7 +1880,7 @@ class DataTypesValidator:
                 ('GCLLongInt_Mod_512', 'i512.rem_s'),
                 ('GCLLongInt_Compare_512', 'i512.eq'),
             ]
-            
+
             # 检查无符号整数函数调用（UInt128/256/512 使用 GCLULongInt_）
             uint_functions = [
                 ('GCLULongInt_Add_128', 'i128.add'),
@@ -1902,7 +1902,7 @@ class DataTypesValidator:
                 ('GCLULongInt_Mod_512', 'i512.rem_u'),
                 ('GCLULongInt_Compare_512', 'i512.eq'),
             ]
-            
+
             # 检查浮点函数调用
             float_functions = [
                 ('GCLFloat_Add_256', 'f256.add'),
@@ -1921,7 +1921,7 @@ class DataTypesValidator:
                 ('GCLFloat_Div_1024', 'f1024.div'),
                 ('GCLFloat_Compare_1024', 'f1024.eq'),
             ]
-            
+
             # 检查BigInt函数调用
             bigint_functions = [
                 ('GCLBigintAdd', 'bigint.add'),
@@ -1931,28 +1931,28 @@ class DataTypesValidator:
                 ('GCLBigintMod', 'bigint.rem'),
                 ('GCLBigintCompare', 'bigint.eq'),
             ]
-            
+
             # 搜索所有函数类型
             all_functions = int_functions + uint_functions + float_functions + bigint_functions
-            
+
             for func_name, expected_instruction in all_functions:
                 if f"call ${func_name}" in wat_content:
                     found_mappings[func_name] = expected_instruction
-                    
+
         except Exception as e:
             print(f"⚠️ 解析WAT数值指令时出错: {e}")
-            
+
         return found_mappings
 
     def _check_numeric_mapping(self, numeric_result: dict):
         """检查数值操作符映射关系"""
         gcl_operations = numeric_result["gcl_numeric_operations"]
         wat_function_mappings = numeric_result["wat_numeric_operations"]  # 实际函数名 -> 预期指令
-        
+
         # 检查每个GCL操作是否有对应的WAT函数
         for gcl_op in gcl_operations:
             expected_instruction = gcl_op.expected_instruction
-            
+
             # 查找匹配的WAT函数（实际函数名映射到相同的预期指令）
             found_function = None
             for func_name, mapped_instruction in wat_function_mappings.items():
@@ -1983,17 +1983,17 @@ class DataTypesValidator:
                     if expected_type == found_type:
                         found_function = func_name
                         break
-                    
+
             if found_function:
                 gcl_op.found_in_wat = True
                 gcl_op.wat_instruction = found_function  # 存储实际的函数名
-                
+
         # 统计结果
         numeric_result["numeric_operations"] = gcl_operations
         numeric_result["total_numeric_ops"] = len(gcl_operations)
         numeric_result["successful_numeric_ops"] = len([op for op in gcl_operations if op.found_in_wat])
         numeric_result["failed_numeric_ops"] = numeric_result["total_numeric_ops"] - numeric_result["successful_numeric_ops"]
-        
+
         if numeric_result["total_numeric_ops"] > 0:
             numeric_result["numeric_success_rate"] = (numeric_result["successful_numeric_ops"] / numeric_result["total_numeric_ops"]) * 100
         else:
@@ -2003,7 +2003,7 @@ class DataTypesValidator:
         """获取特殊操作的描述"""
         descriptions = {
             "event": "事件指令",
-            "result.record": "结果记录指令", 
+            "result.record": "结果记录指令",
             "exception": "WebAssembly异常指令",
             "gas.cost": "Gas消耗计算指令",
             "gas.check": "Gas检查指令",
@@ -2022,47 +2022,47 @@ class DataTypesValidator:
             "gas.check": ["gas.check"],
             "garbage.collect": ["garbage.collect"]
         }
-        
+
         expected_instructions = mappings.get(gcl_operation, [])
         return any(expected in wat_instruction for expected in expected_instructions)
 
     def _get_logical_operation_for_wat(self, wat_instruction: str) -> str:
         """获取WAT指令的显示名称（映射相关指令）"""
-        
+
         # 特殊映射：prlrt::burn_gas_unsigned_long_long_ 映射到 gas.cost
         if "prlrt::burn_gas_unsigned_long_long_" in wat_instruction:
             return "gas.cost"
-        
+
         # 特殊映射：call $env.GCLResult_Record 映射到 result.record
         if "call $env.GCLResult_Record" in wat_instruction:
             return "result.record"
-        
+
         # 对于其他已知的指令，直接返回原始名称
         known_instructions = [
             "gas.cost",
             "gas.check",
-            "garbage.collect", 
+            "garbage.collect",
             "result.record",
             "event",
             "exception"
         ]
-        
+
         # 精确匹配
         for instruction in known_instructions:
             if instruction == wat_instruction:
                 return instruction
-        
+
         # 包含匹配
         for instruction in known_instructions:
             if instruction in wat_instruction:
                 return instruction
-        
+
         return None
 
     def _parse_wat_gas_operations(self, gclts_file: str) -> List[GasOperationInfo]:
         """解析WAT文件中的Gas操作"""
         gas_ops = []
-        
+
         # 查找对应的extend.wat文件
         test_dir_name = os.path.basename(os.path.dirname(gclts_file))
         bin_dir = os.path.join(
@@ -2071,16 +2071,16 @@ class DataTypesValidator:
             "bin_files",
             test_dir_name,
         )
-        
+
         try:
             if os.path.exists(bin_dir):
                 for file in os.listdir(bin_dir):
                     if file.endswith(".extend.wat"):
                         wat_file_path = os.path.join(bin_dir, file)
-                        
+
                         with open(wat_file_path, 'r', encoding='utf-8') as f:
                             wat_content = f.read()
-                            
+
                         # 检查gas指令
                         gas_operations = [
                             ("gas.cost", "Gas消耗计算指令"),
@@ -2089,7 +2089,7 @@ class DataTypesValidator:
                             ("garbage.collect", "垃圾收集指令"),
                             ("result.record", "结果记录指令")
                         ]
-                        
+
                         for gas_op, description in gas_operations:
                             found = gas_op in wat_content
                             gas_ops.append(GasOperationInfo(
@@ -2097,12 +2097,12 @@ class DataTypesValidator:
                                 found_in_wat=found,
                                 description=description
                             ))
-                        
+
                         break
-                        
+
         except Exception as e:
             print(f"⚠️ 解析WAT Gas操作时出错: {e}")
-            
+
         return gas_ops
 
     def _print_generated_files_summary(self):
@@ -2664,31 +2664,31 @@ class DataTypesValidator:
             )
             validation_result["execution_time"] = execution_time
             validation_result["file_name"] = file_name
-            
+
             # 分析密码学操作映射（仅在ewasm模式下且在encrypt目录中）
             if self.use_ewasm and "encrypt" in gclts_file:
                 print("🔐 分析密码学指令映射...")
                 crypto_analysis = self._analyze_crypto_operations(gclts_file)
                 validation_result["crypto_analysis"] = crypto_analysis
-                
+
                 if crypto_analysis["total_crypto_ops"] > 0:
                     print(f"🔍 找到 {crypto_analysis['total_crypto_ops']} 个密码学操作")
                     print(f"✅ 成功映射: {crypto_analysis['successful_mappings']}")
                     print(f"❌ 失败映射: {crypto_analysis['failed_mappings']}")
             else:
                 validation_result["crypto_analysis"] = None
-            
+
             # 分析特殊指令映射（仅在ewasm模式下且在other目录中）
             if self.use_ewasm and "other" in gclts_file:
                 print("🔧 分析特殊指令映射...")
                 special_analysis = self._analyze_special_operations(gclts_file)
                 validation_result["special_analysis"] = special_analysis
-                
+
                 if special_analysis["total_special_ops"] > 0:
                     print(f"🔍 找到 {special_analysis['total_special_ops']} 个特殊指令")
                     print(f"✅ 成功映射: {special_analysis['successful_mappings']}")
                     print(f"❌ 失败映射: {special_analysis['failed_mappings']}")
-                    
+
                 # 保持向后兼容，同时提供gas_analysis
                 validation_result["gas_analysis"] = {
                     "total_gas_ops": len([op for op in special_analysis.get("special_operations", []) if "gas" in op.operation.lower()]),
@@ -2698,12 +2698,12 @@ class DataTypesValidator:
                 }
             else:
                 validation_result["special_analysis"] = None
-                
+
             # 分析数值操作符映射（仅在ewasm模式下且在int/float/bigint目录中）
             if self.use_ewasm and any(dir_name in gclts_file for dir_name in ["int", "float", "bigint"]):
                 numeric_analysis = self._analyze_numeric_operations(gclts_file)
                 validation_result["numeric_analysis"] = numeric_analysis
-                
+
                 if numeric_analysis and numeric_analysis["total_numeric_ops"] > 0:
                     print(f"📊 数值操作符映射成功率: {numeric_analysis['numeric_success_rate']:.1f}%")
             else:
@@ -2877,36 +2877,36 @@ class DataTypesValidator:
         error_tests = sum(1 for r in results if r["status"] == "ERROR")
 
         success_rate = (passed_tests / total_tests * 100) if total_tests > 0 else 0
-        
+
         # 计算密码学指令映射统计
         total_crypto_ops = 0
         successful_crypto_mappings = 0
         failed_crypto_mappings = 0
-        
+
         for result in results:
             if result.get("crypto_analysis") and result["crypto_analysis"]["total_crypto_ops"] > 0:
                 crypto_analysis = result["crypto_analysis"]
                 total_crypto_ops += crypto_analysis["total_crypto_ops"]
                 successful_crypto_mappings += crypto_analysis["successful_mappings"]
                 failed_crypto_mappings += crypto_analysis["failed_mappings"]
-        
+
         # 计算特殊指令映射统计
         total_special_ops = 0
         successful_special_mappings = 0
         failed_special_mappings = 0
-        
+
         for result in results:
             if result.get("special_analysis") and result["special_analysis"]["total_special_ops"] > 0:
                 special_analysis = result["special_analysis"]
                 total_special_ops += special_analysis["total_special_ops"]
                 successful_special_mappings += special_analysis["successful_mappings"]
                 failed_special_mappings += special_analysis["failed_mappings"]
-        
+
         # 兼容性：计算Gas指令映射统计
         total_gas_ops = 0
         successful_gas_mappings = 0
         failed_gas_mappings = 0
-        
+
         for result in results:
             if result.get("gas_analysis") and result["gas_analysis"]["total_gas_ops"] > 0:
                 gas_analysis = result["gas_analysis"]
@@ -3087,12 +3087,12 @@ class DataTypesValidator:
 | **特殊指令成功映射数** | **{successful_special_mappings}** |
 | **特殊指令失败映射数** | **{failed_special_mappings}** |
 | **特殊指令映射成功率** | **{special_success_rate:.1f}%** |"""
-        
+
         # 统计数值操作符映射结果
         total_numeric_ops = 0
         successful_numeric_mappings = 0
         failed_numeric_mappings = 0
-        
+
         for test in results:
             if "numeric_analysis" in test and test["numeric_analysis"]:
                 total_numeric_ops += test["numeric_analysis"]["total_numeric_ops"]
@@ -3207,12 +3207,12 @@ class DataTypesValidator:
             print(f"  警告: {warning_tests}")
             print(f"  错误: {error_tests}")
             print(f"  成功率: {success_rate:.1f}%")
-            
+
             # 统计数值操作符映射结果（为控制台输出准备）
             total_numeric_ops = 0
             successful_numeric_mappings = 0
             failed_numeric_mappings = 0
-            
+
             for test in self.test_results:
                 if "numeric_analysis" in test and test["numeric_analysis"]:
                     total_numeric_ops += test["numeric_analysis"]["total_numeric_ops"]
@@ -3226,7 +3226,7 @@ class DataTypesValidator:
                 print(f"  密码学映射成功: {successful_crypto_mappings}")
                 print(f"  密码学映射失败: {failed_crypto_mappings}")
                 print(f"  密码学映射成功率: {crypto_success_rate:.1f}%")
-                
+
             # 如果有特殊指令操作，显示特殊指令统计
             if total_special_ops > 0:
                 special_success_rate = (successful_special_mappings / total_special_ops * 100) if total_special_ops > 0 else 0
@@ -3234,7 +3234,7 @@ class DataTypesValidator:
                 print(f"  特殊指令映射成功: {successful_special_mappings}")
                 print(f"  特殊指令映射失败: {failed_special_mappings}")
                 print(f"  特殊指令映射成功率: {special_success_rate:.1f}%")
-                
+
             # 如果有数值操作符，显示数值操作符统计
             if total_numeric_ops > 0:
                 numeric_success_rate = (successful_numeric_mappings / total_numeric_ops * 100) if total_numeric_ops > 0 else 0
@@ -3268,7 +3268,7 @@ class DataTypesValidator:
         """拷贝ewasm模式下生成的.extend.wat文件（参考gcl_ewasm_mapping_checker.py的重命名逻辑）"""
         # ewasm模式下，.extend.wat文件生成在 ~/.gcl/chsimu_repo/ewasm/bin/ 目录
         source_dir = os.path.expanduser("~/.gcl/chsimu_repo/ewasm/bin")
-        
+
         # 目标目录：yanshou/bin_files/测试目录名
         project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         test_dir_name = os.path.basename(os.path.normpath(self.test_dir))
@@ -3299,7 +3299,7 @@ class DataTypesValidator:
 
             # 查找测试目录中的GCL文件以确定重命名规则
             gcl_files = []
-            
+
             # 如果提供了当前正在测试的GCLTS文件，优先使用它来确定重命名
             if current_gclts_file:
                 gcl_name = os.path.splitext(os.path.basename(current_gclts_file))[0]
@@ -3318,14 +3318,14 @@ class DataTypesValidator:
                 else:
                     # 如果test_dir是目录，扫描目录中的GCL文件
                     actual_test_dir = self.test_dir
-                    
+
                 if os.path.exists(actual_test_dir) and os.path.isdir(actual_test_dir):
                     for file in os.listdir(actual_test_dir):
                         if file.endswith('.gcl'):
                             gcl_name = os.path.splitext(file)[0]
                             if gcl_name not in gcl_files:
                                 gcl_files.append(gcl_name)
-                
+
                 print(f"🔧 找到GCL文件: {gcl_files}")
                 print(f"🔧 测试目录: {actual_test_dir}")
                 print(f"🔧 原始测试路径: {self.test_dir}")
@@ -3333,10 +3333,10 @@ class DataTypesValidator:
             # 拷贝所有.extend.wat文件并重命名（参考gcl_ewasm_mapping_checker.py的逻辑）
             copied_count = 0
             renamed_files = []
-            
+
             for wat_file in extend_wat_files:
                 source_path = os.path.join(source_dir, wat_file)
-                
+
                 # 重命名逻辑：根据gcl_ewasm_mapping_checker.py的做法
                 # 如果只有一个GCL文件且只有一个WAT文件，使用GCL文件名
                 if len(gcl_files) == 1 and len(extend_wat_files) == 1:
@@ -3346,7 +3346,7 @@ class DataTypesValidator:
                     # 尝试从原始文件名中提取有意义的部分进行重命名
                     # 但暂时保持原始文件名，因为多文件情况比较复杂
                     new_name = wat_file
-                
+
                 target_path = os.path.join(target_dir, new_name)
 
                 try:
@@ -3362,7 +3362,7 @@ class DataTypesValidator:
                         print(f"📁 已拷贝并重命名: {wat_file} -> {new_name}")
                     else:
                         print(f"📁 已拷贝: {wat_file} -> {target_dir}")
-                    
+
                     copied_count += 1
                     renamed_files.append(new_name)
                 except Exception as e:

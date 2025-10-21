@@ -7,7 +7,7 @@ chain.deploy @1 loan.gcl
 log.highlight "Loan test"
 
 log.highlight "Loan test: Loan Success Event"
-BpmnContract.execute @all {
+Loan.execute @all {
     acceptedCompanyTypes_input: { "n2q6wvq956nymeqwzh95hj6ctvw54wz0thh6t9p74yfk4m7qfj70": false, "t3d7ne5wj9wp1d6a7hk7g4vmcjxfj9kc9zhjg7sgwhv9yv244zdg": true },
     creditReport_input: {
         delayTimes: 1,
@@ -36,7 +36,7 @@ chain.info
 
 
 log.highlight "Loan test: Apply Failure Event"
-BpmnContract.execute @all {
+Loan.execute @all {
     acceptedCompanyTypes_input: { "n2q6wvq956nymeqwzh95hj6ctvw54wz0thh6t9p74yfk4m7qfj70": true },
     creditReport_input: {
         delayTimes: 1,
@@ -64,7 +64,7 @@ chain.run
 chain.info
 
 log.highlight "Loan test: Report Failure Event"
-BpmnContract.execute @all {
+Loan.execute @all {
     acceptedCompanyTypes_input: { "n2q6wvq956nymeqwzh95hj6ctvw54wz0thh6t9p74yfk4m7qfj70": false },
     creditReport_input: {
         delayTimes: 1,
