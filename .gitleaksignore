@@ -1,0 +1,6 @@
+# 2026-12-30: Ephemeral SM2 test fixture key pair used solely for offline chain_simulator contract sign/verify regression test.
+00ea434a08847df82f75e7a3e62cb82db2a6b7ea:data/chain_simulator/ewasm/abi/hospital_prescription_verify/hospital_prescription_verify.gclts:private-key:18
+# 2026-12-30: Earlier revision of the offline chain_simulator SM2 test fixture key (non-standard experimental OID 1.2.156.10197.1.301.1).
+8d68e9a6aadb7532bbf539641a951f76b496660a:data/ewasm/abi/hospital_prescription_verify/hospital_prescription_verify.gclts:private-key:18
+# 2026-12-30: Ephemeral SM2 test fixture key pair paired inline with ipuk for offline chain_simulator Encrypt.TestSM2 unit test.
+8d68e9a6aadb7532bbf539641a951f76b496660a:data/ewasm/encrypt/test_encrypt.gclts:private-key:15
